@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { HOME_OG_IMAGE, SITE_NAME, SITE_URL } from "@/constants/metadata";
 import { localePath, type Locale, type Localized } from "@/lib/i18n";
-import { calculatorCopy } from "./features/calculator/constants";
+import { lostCustomerCheckCopy } from "./features/lost-customer-check/constants";
 
 const title: Localized = {
-  en: `Lost customer calculator | ${SITE_NAME}`,
-  id: `Kalkulator customer hilang | ${SITE_NAME}`,
+  en: `Lost Customer Check | ${SITE_NAME}`,
+  id: `Cek Customer Hilang | ${SITE_NAME}`,
 };
 
 export function deliverablesMetadata(locale: Locale): Metadata {
   const url = `${SITE_URL}${localePath(locale, "/deliverables")}`;
-  const description = `${calculatorCopy[locale].title} ${calculatorCopy[locale].intro}`;
+  const description = `${lostCustomerCheckCopy[locale].title} ${lostCustomerCheckCopy[locale].privacyTitle}`;
 
   return {
     title: title[locale],

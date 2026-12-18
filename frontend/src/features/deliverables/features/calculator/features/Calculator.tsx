@@ -12,23 +12,28 @@ import { SAMPLE_LABEL } from "@/components/retention/constants";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { AUDIT_LABEL, AUDIT_NOTE, whatsappUrl } from "@/constants/contact";
 import type { Locale } from "@/lib/i18n";
-import { calculatorCopy, STARTING_INPUT, STARTING_SHARE, type FieldId } from "../constants";
+import { ChoiceGroup } from "../../../components/ChoiceGroup";
+import { ResultFigure } from "../../../components/ResultFigure";
+import { RETURN_SHARE_COPY, RETURN_SHARES, STARTING_SHARE } from "../../../components/return-share";
+import { calculatorCopy, STARTING_INPUT } from "../constants";
 import { NumberField } from "./NumberField";
-import { ResultFigure } from "./ResultFigure";
-import { ShareChoice } from "./ShareChoice";
 
 interface CalculatorProps {
   locale: Locale;
 }
 
-const FIELDS: FieldId[] = ["lostCustomers", "spendPerPurchase", "purchasesPerYear", "monthsGone"];
-
+/** For owners without a file: two numbers they remember and two choices, no exact dates needed. */
 export function Calculator({ locale }: CalculatorProps) {
   const [input, setInput] = useState<LostEstimateInput>(STARTING_INPUT);
   const [share, setShare] = useState(STARTING_SHARE);
   const [isEdited, setIsEdited] = useState(false);
   const copy = calculatorCopy[locale];
   const count = new Intl.NumberFormat(locale === "id" ? "id-ID" : "en-US");
+
+  const update = (field: keyof LostEstimateInput) => (value: number) => {
+    setInput((current) => ({ ...current, [field]: value }));
+    setIsEdited(true);
+  };
 
   const lost = formatRupiah(estimateLostValue(input), locale);
   const yearly = formatRupiah(estimateYearlyReturn(input, share), locale);
@@ -37,24 +42,42 @@ export function Calculator({ locale }: CalculatorProps) {
   return (
     <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-x-24">
       <form className="grid content-start gap-8" onSubmit={(event) => event.preventDefault()}>
-        {FIELDS.map((id) => (
-          <NumberField
-            key={id}
-            id={id}
-            field={copy.fields[id]}
-            value={input[id]}
-            locale={locale}
-            isRupiah={id === "spendPerPurchase"}
-            onChange={(value) => {
-              setInput((current) => ({ ...current, [id]: value }));
-              setIsEdited(true);
-            }}
-          />
-        ))}
-        <ShareChoice
-          label={copy.shareLabel}
-          hint={copy.shareHint}
-          options={copy.shares}
+        <NumberField
+          id="lostCustomers"
+          field={copy.lostCustomers}
+          value={input.lostCustomers}
+          locale={locale}
+          onChange={update("lostCustomers")}
+        />
+        <NumberField
+          id="spendPerPurchase"
+          field={copy.spendPerPurchase}
+          value={input.spendPerPurchase}
+          locale={locale}
+          isRupiah
+          onChange={update("spendPerPurchase")}
+        />
+        <ChoiceGroup
+          name="purchasesPerYear"
+          label={copy.purchasesPerYear.label}
+          hint={copy.purchasesPerYear.hint}
+          options={copy.purchasesPerYear.options}
+          value={input.purchasesPerYear}
+          onChange={update("purchasesPerYear")}
+        />
+        <ChoiceGroup
+          name="monthsGone"
+          label={copy.monthsGone.label}
+          hint={copy.monthsGone.hint}
+          options={copy.monthsGone.options}
+          value={input.monthsGone}
+          onChange={update("monthsGone")}
+        />
+        <ChoiceGroup
+          name="calculator-share"
+          label={RETURN_SHARE_COPY[locale].label}
+          hint={RETURN_SHARE_COPY[locale].hint}
+          options={RETURN_SHARES[locale]}
           value={share}
           onChange={setShare}
         />
@@ -80,7 +103,7 @@ export function Calculator({ locale }: CalculatorProps) {
         </p>
 
         <div className="mt-12 border-t border-(--line) pt-8">
-          <p className="max-w-[36ch] text-xl leading-snug font-semibold">{copy.ctaTitle}</p>
+          <p className="max-w-[40ch] text-xl leading-snug font-semibold">{copy.ctaTitle}</p>
           <ActionButton
             variant="signal"
             href={whatsappUrl(copy.auditMessage(customers, lost))}

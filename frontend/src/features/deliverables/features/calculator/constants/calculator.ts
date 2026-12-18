@@ -1,27 +1,19 @@
 import type { LostEstimateInput } from "@/components/retention/lost-value";
 import type { Localized } from "@/lib/i18n";
-
-export type FieldId = keyof LostEstimateInput;
+import type { Choice } from "../../../components/ChoiceGroup";
 
 export interface FieldCopy {
   label: string;
   hint: string;
-  /** Shown after the number, such as "months". */
-  unit?: string;
-}
-
-export interface ShareOption {
-  value: number;
-  label: string;
 }
 
 export interface CalculatorCopy {
   title: string;
   intro: string;
-  fields: Record<FieldId, FieldCopy>;
-  shareLabel: string;
-  shareHint: string;
-  shares: ShareOption[];
+  lostCustomers: FieldCopy;
+  spendPerPurchase: FieldCopy;
+  purchasesPerYear: FieldCopy & { options: Choice[] };
+  monthsGone: FieldCopy & { options: Choice[] };
   lostTitle: string;
   lostExplain: (customers: string, months: string) => string;
   returnTitle: string;
@@ -32,96 +24,91 @@ export interface CalculatorCopy {
   auditMessage: (customers: string, lost: string) => string;
 }
 
-/** Example figures the page opens with. The owner replaces them with their own. */
+/** Example figures the section opens with. The owner replaces them with their own. */
 export const STARTING_INPUT: LostEstimateInput = {
-  lostCustomers: 120,
+  lostCustomers: 50,
   spendPerPurchase: 500_000,
-  purchasesPerYear: 2,
-  monthsGone: 8,
+  purchasesPerYear: 12,
+  monthsGone: 6,
 };
-
-/** The owner picks how many come back. We never suggest a return rate. */
-const SHARES = [0.05, 0.1, 0.2];
-
-export const STARTING_SHARE = 0.1;
 
 export const calculatorCopy: Localized<CalculatorCopy> = {
   en: {
-    title: "Count what left, and what could come back.",
-    intro: "Four numbers you already know. Rough is fine. Nothing you type is saved.",
-    fields: {
-      lostCustomers: {
-        label: "Customers who stopped buying",
-        hint: "People who used to buy, then haven't for a while.",
-      },
-      spendPerPurchase: {
-        label: "Average spend per purchase",
-        hint: "In rupiah, for one purchase.",
-      },
-      purchasesPerYear: {
-        label: "Purchases per year, back when they were regular",
-        hint: "Weekly is 52, monthly is 12.",
-        unit: "times",
-      },
-      monthsGone: {
-        label: "Months since they stopped, on average",
-        hint: "A rough guess is enough.",
-        unit: "months",
-      },
+    title: "No file yet? A rough guess works too.",
+    intro: "Answer from memory. Nothing you type is saved.",
+    lostCustomers: {
+      label: "About how many regulars you rarely see now",
+      hint: "People who used to come back, then went quiet.",
     },
-    shareLabel: "If this many come back",
-    shareHint: "You choose. We don't promise how many return.",
-    shares: [
-      { value: SHARES[0], label: "1 in 20" },
-      { value: SHARES[1], label: "1 in 10" },
-      { value: SHARES[2], label: "2 in 10" },
-    ],
+    spendPerPurchase: {
+      label: "What they usually spent each time",
+      hint: "In rupiah. A round number is fine.",
+    },
+    purchasesPerYear: {
+      label: "How often they used to buy",
+      hint: "Pick the closest.",
+      options: [
+        { value: 52, label: "Every week" },
+        { value: 12, label: "Every month" },
+        { value: 4, label: "Every 3 months" },
+        { value: 1, label: "Once a year" },
+      ],
+    },
+    monthsGone: {
+      label: "How long they have been away",
+      hint: "Roughly, on average.",
+      options: [
+        { value: 3, label: "About 3 months" },
+        { value: 6, label: "About 6 months" },
+        { value: 12, label: "A year or more" },
+      ],
+    },
     lostTitle: "Gone so far",
     lostExplain: (customers, months) => `What ${customers} customers would have spent in ${months} months.`,
     returnTitle: "In a year, if some come back",
     returnExplain: (customers) => `${customers} customers back, buying the way they used to.`,
     estimateNote: "An estimate from your own numbers, not a promise.",
-    ctaTitle: "Want the real figure? Send your sales records and we check them for free.",
+    ctaTitle: "Want the real figure? Run the check on your file above, or send it to us and we check it for free.",
     auditMessage: (customers, lost) =>
-      `Hi Envien Studio, I tried the calculator: about ${customers} customers stopped buying, roughly ${lost} so far. I would like the free audit for the real figure.`,
+      `Hi Envien Studio, I tried the calculator: about ${customers} regulars went quiet, roughly ${lost} so far. I would like the free audit for the real figure.`,
   },
   id: {
-    title: "Hitung yang hilang, dan yang bisa balik.",
-    intro: "Empat angka yang sudah Anda tahu. Kira-kira saja cukup. Tidak ada yang disimpan.",
-    fields: {
-      lostCustomers: {
-        label: "Customer yang berhenti beli",
-        hint: "Yang dulu beli, lalu lama tidak muncul.",
-      },
-      spendPerPurchase: {
-        label: "Rata-rata belanja sekali beli",
-        hint: "Dalam rupiah, untuk satu kali beli.",
-      },
-      purchasesPerYear: {
-        label: "Dulu beli berapa kali setahun",
-        hint: "Mingguan berarti 52, bulanan berarti 12.",
-        unit: "kali",
-      },
-      monthsGone: {
-        label: "Rata-rata sudah berhenti berapa bulan",
-        hint: "Perkiraan kasar sudah cukup.",
-        unit: "bulan",
-      },
+    title: "Belum ada file? Kira-kira juga bisa.",
+    intro: "Jawab dari ingatan saja. Tidak ada yang disimpan.",
+    lostCustomers: {
+      label: "Kira-kira berapa customer rutin yang sekarang jarang kelihatan",
+      hint: "Yang dulu sering balik, lalu diam.",
     },
-    shareLabel: "Kalau yang balik sebanyak",
-    shareHint: "Anda yang pilih. Kami tidak menjanjikan berapa yang balik.",
-    shares: [
-      { value: SHARES[0], label: "1 dari 20" },
-      { value: SHARES[1], label: "1 dari 10" },
-      { value: SHARES[2], label: "2 dari 10" },
-    ],
+    spendPerPurchase: {
+      label: "Biasanya mereka belanja berapa sekali beli",
+      hint: "Dalam rupiah. Angka bulat juga boleh.",
+    },
+    purchasesPerYear: {
+      label: "Dulu mereka beli seberapa sering",
+      hint: "Pilih yang paling dekat.",
+      options: [
+        { value: 52, label: "Tiap minggu" },
+        { value: 12, label: "Tiap bulan" },
+        { value: 4, label: "Tiap 3 bulan" },
+        { value: 1, label: "Setahun sekali" },
+      ],
+    },
+    monthsGone: {
+      label: "Sudah berapa lama mereka tidak muncul",
+      hint: "Kira-kira, rata-rata.",
+      options: [
+        { value: 3, label: "Sekitar 3 bulan" },
+        { value: 6, label: "Sekitar 6 bulan" },
+        { value: 12, label: "Setahun lebih" },
+      ],
+    },
     lostTitle: "Yang hilang selama ini",
     lostExplain: (customers, months) => `Belanja ${customers} customer selama ${months} bulan yang tidak masuk.`,
     returnTitle: "Setahun, kalau sebagian balik",
     returnExplain: (customers) => `${customers} customer balik dan belanja seperti dulu.`,
     estimateNote: "Perkiraan dari angka Anda sendiri, bukan janji hasil.",
-    ctaTitle: "Mau angka pastinya? Kirim catatan penjualan Anda, kami cek gratis.",
+    ctaTitle: "Mau angka pastinya? Coba cek file Anda di atas, atau kirim ke kami dan kami cek gratis.",
     auditMessage: (customers, lost) =>
-      `Halo Envien Studio, saya sudah coba kalkulatornya: sekitar ${customers} customer berhenti beli, kira-kira ${lost} yang hilang. Saya mau audit gratis untuk angka pastinya.`,
+      `Halo Envien Studio, saya sudah coba kalkulatornya: sekitar ${customers} customer rutin jarang kelihatan, kira-kira ${lost} yang hilang. Saya mau audit gratis untuk angka pastinya.`,
   },
 };

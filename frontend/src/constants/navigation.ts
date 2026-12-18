@@ -7,7 +7,7 @@ export interface FooterLink {
 
 interface NavigationCopy {
   homeLabel: string;
-  calculator: string;
+  check: string;
   intro: string;
   work: string;
   products: string;
@@ -19,7 +19,7 @@ interface NavigationCopy {
 export const navigationCopy: Localized<NavigationCopy> = {
   en: {
     homeLabel: "Envien Studio home",
-    calculator: "Calculator",
+    check: "Lost customer check",
     intro: "IT and AI for business growth. We start with the customers you already had.",
     work: "Our IT work",
     products: "Products and classes",
@@ -29,7 +29,7 @@ export const navigationCopy: Localized<NavigationCopy> = {
   },
   id: {
     homeLabel: "Beranda Envien Studio",
-    calculator: "Kalkulator",
+    check: "Cek customer hilang",
     intro: "IT dan AI untuk pertumbuhan bisnis. Kami mulai dari customer yang dulu sudah Anda punya.",
     work: "Pekerjaan IT kami",
     products: "Produk dan kelas",

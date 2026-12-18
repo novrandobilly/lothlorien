@@ -40,7 +40,6 @@ export function NumberField({ id, field, value, onChange, locale, isRupiah }: Nu
           }}
           className="w-full min-w-0 bg-transparent py-3 text-xl rupiah outline-none placeholder:text-(--soft)"
         />
-        {field.unit && <span className="text-(--soft)">{field.unit}</span>}
       </div>
     </div>
   );

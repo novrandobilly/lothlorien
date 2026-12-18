@@ -73,7 +73,11 @@ English is the default (`/`), Indonesian lives under `/id`. Build links with `lo
 
 ## Deliverables page
 
-`features/deliverables` is at `/deliverables` and `/id/deliverables`, linked from the header as Calculator. It shows what a client gets, one piece at a time. The first piece is the lost-customer calculator, a lead magnet whose audit button carries the owner's figures into WhatsApp. The owner picks the return share; never suggest a return rate.
+`features/deliverables` is at `/deliverables` and `/id/deliverables`, linked from the header as "Lost customer check". It shows what a client gets, one piece at a time.
+
+- `lost-customer-check`: the owner picks an Excel or CSV file, and `read-file.ts` reads it in the browser (`read-excel-file`, `papaparse`, both loaded on demand). The file is never sent to a server, and the page says so at the top. Columns are guessed from header words and the owner can correct them. Messy rows are skipped, not fatal. `analyzePurchases` in `lost-value.ts` applies the spec v1 rhythm rules (median gap, late at 1.5, lost above 3, counted up to the newest date in the file). The WhatsApp message carries totals only, never customer names.
+- `calculator`: the fallback for owners without a file, with two numbers and two plain choices.
+- The owner picks the return share; never suggest a return rate.
 
 ## Other routes
 
