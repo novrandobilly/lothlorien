@@ -19,10 +19,23 @@ export const howItWorksCopy: Localized<HowItWorksCopy> = {
     ours: "We do this",
     yours: "You do this",
     steps: [
-      { title: "Find", body: "We go through your records and find who stopped buying, and since when." },
-      { title: "Write", body: "We prepare a short message for each person, based on what they used to buy." },
-      { title: "Approve", body: "You read the messages and decide which ones go out.", isYours: true },
-      { title: "Count", body: "We note who came back and how many rupiah they spent." },
+      {
+        title: "Find who stopped buying",
+        body: "We go through your sales records and spot who used to buy regularly, then went quiet.",
+      },
+      {
+        title: "Write their messages",
+        body: "A short, personal message for each person, based on what they used to buy.",
+      },
+      {
+        title: "Read and approve",
+        body: "A few minutes a day. Nothing goes out without your yes.",
+        isYours: true,
+      },
+      {
+        title: "Report who came back",
+        body: "Every month you see who bought again after your message, and how many rupiah.",
+      },
     ],
   },
   id: {
@@ -30,10 +43,23 @@ export const howItWorksCopy: Localized<HowItWorksCopy> = {
     ours: "Kami yang kerjakan",
     yours: "Bagian Anda",
     steps: [
-      { title: "Temukan", body: "Kami periksa catatan Anda dan mencari siapa yang berhenti beli, dan sejak kapan." },
-      { title: "Tulis", body: "Kami siapkan pesan singkat untuk tiap orang, sesuai yang dulu mereka beli." },
-      { title: "Setujui", body: "Anda baca pesannya dan putuskan mana yang dikirim.", isYours: true },
-      { title: "Catat", body: "Kami catat siapa yang balik dan berapa rupiah belanjanya." },
+      {
+        title: "Cari yang berhenti beli",
+        body: "Kami periksa catatan penjualan Anda dan menemukan siapa yang dulu rutin beli, lalu diam.",
+      },
+      {
+        title: "Tulis pesannya",
+        body: "Pesan singkat dan personal untuk tiap orang, sesuai yang dulu mereka beli.",
+      },
+      {
+        title: "Baca dan setujui",
+        body: "Cukup beberapa menit sehari. Tidak ada pesan yang terkirim tanpa persetujuan Anda.",
+        isYours: true,
+      },
+      {
+        title: "Lapor siapa yang balik",
+        body: "Tiap bulan Anda lihat siapa yang beli lagi setelah disapa, dan berapa rupiahnya.",
+      },
     ],
   },
 };

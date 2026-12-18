@@ -1,32 +1,27 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { lostCustomersCopy, SAMPLE_LABEL } from "./constants";
 import { formatRupiah, lostValue, monthsGone, totalLostValue } from "./lost-value";
 import { Seat } from "./Seat";
 import { SeatPlan } from "./SeatPlan";
 import type { SampleBusiness } from "./types";
 
-type LostCustomersProps = {
+interface LostCustomersProps {
   business: SampleBusiness;
   locale: Locale;
-  /** The scene's heading, so each page keeps its own heading level and focus handling. */
+  /** The scene's heading, so each page keeps its own heading level. */
   heading: React.ReactNode;
   action?: React.ReactNode;
-} & (
-  | { onSelect: (customerId: string) => void; demoPath?: undefined }
-  /** Outside the demo, a name links to that customer's story in it. */
-  | { demoPath: string; onSelect?: undefined }
-);
+}
 
 const rowStyles =
-  "group grid min-h-16 w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 py-3 text-left transition-colors duration-150 hover:bg-(--hover) active:bg-(--hover) sm:px-3";
+  "grid min-h-16 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-3 text-left transition-colors duration-150 hover:bg-(--hover) active:bg-(--hover) sm:px-3";
 
-/** Scene 1: one rupiah figure, the empty chairs, and the names behind them. */
-export function LostCustomers({ business, locale, onSelect, demoPath, heading, action }: LostCustomersProps) {
+/** One rupiah figure, the empty chairs, and the names behind them. Hovering a name lights its chair. */
+export function LostCustomers({ business, locale, heading, action }: LostCustomersProps) {
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const copy = lostCustomersCopy[locale];
   const regulars = business.seats - business.lost.length;
@@ -58,42 +53,24 @@ export function LostCustomers({ business, locale, onSelect, demoPath, heading, a
       </div>
 
       <div className="lg:pt-1">
-        <p className="text-(--soft)">{copy.pick}</p>
-        <ul className="mt-3 border-b border-(--line)">
-          {business.lost.map((customer) => {
-            const row = {
-              onMouseEnter: () => setHighlightedId(customer.id),
-              onMouseLeave: () => setHighlightedId(null),
-              onFocus: () => setHighlightedId(customer.id),
-              onBlur: () => setHighlightedId(null),
-              className: rowStyles,
-              children: (
-                <>
-                  <span>
-                    <span className="block text-lg leading-tight font-semibold">{customer.name}</span>
-                    <span className="mt-1 block leading-snug text-(--soft)">
-                      {customer.habit[locale]},{" "}
-                      <span className="inline-block">{copy.gone(monthsGone(customer))}</span>
-                    </span>
-                  </span>
-                  <span className="text-lg rupiah">{formatRupiah(lostValue(customer), locale)}</span>
-                  <ChevronRight
-                    aria-hidden="true"
-                    className="size-5 text-(--soft) transition-transform duration-150 ease-out-strong group-hover:translate-x-0.5"
-                  />
-                </>
-              ),
-            };
-            return (
-              <li key={customer.id} className="border-t border-(--line)">
-                {demoPath === undefined ? (
-                  <button type="button" onClick={() => onSelect(customer.id)} {...row} />
-                ) : (
-                  <Link href={`${demoPath}#${customer.id}`} {...row} />
-                )}
-              </li>
-            );
-          })}
+        <ul className="border-b border-(--line)">
+          {business.lost.map((customer) => (
+            <li
+              key={customer.id}
+              onMouseEnter={() => setHighlightedId(customer.id)}
+              onMouseLeave={() => setHighlightedId(null)}
+              className={cn(rowStyles, "border-t border-(--line)")}
+            >
+              <span>
+                <span className="block text-lg leading-tight font-semibold">{customer.name}</span>
+                <span className="mt-1 block leading-snug text-(--soft)">
+                  {customer.habit[locale]},{" "}
+                  <span className="inline-block">{copy.gone(monthsGone(customer))}</span>
+                </span>
+              </span>
+              <span className="text-lg rupiah">{formatRupiah(lostValue(customer), locale)}</span>
+            </li>
+          ))}
         </ul>
         {action}
       </div>

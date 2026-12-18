@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION =
   "IT and AI for business growth. We help owners find the customers who quietly stopped buying, and win them back.";
 // Share image of the academy and the case studies.
 export const DEFAULT_OG_IMAGE = "https://envienstudio.com/og-hero.png";
-// Share image of the homepage and the demo.
+// Share image of the homepage.
 export const HOME_OG_IMAGE = "https://envienstudio.com/og-empty-chair.jpg";
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-5K6WQY6652";

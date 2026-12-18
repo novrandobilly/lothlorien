@@ -36,8 +36,8 @@ export function Header({ locale = "en", tone = "onLight", translatedPath }: Head
           />
         </Link>
         <nav className="flex items-center gap-5 font-medium sm:gap-8">
-          <Link href={localePath(locale, "/demo")} className={linkClass}>
-            {copy.demo}
+          <Link href={localePath(locale, "/deliverables")} className={linkClass}>
+            {copy.calculator}
           </Link>
           {translatedPath && (
             <Link href={localePath(other, translatedPath)} hrefLang={other} lang={other} className={linkClass}>

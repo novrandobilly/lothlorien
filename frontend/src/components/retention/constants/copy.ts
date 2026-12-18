@@ -9,7 +9,6 @@ export interface LostCustomersCopy {
   legendRegular: string;
   legendLost: string;
   gone: (months: number) => string;
-  pick: string;
 }
 
 export const lostCustomersCopy: Localized<LostCustomersCopy> = {
@@ -20,7 +19,6 @@ export const lostCustomersCopy: Localized<LostCustomersCopy> = {
     legendRegular: "Still a regular",
     legendLost: "Gone quiet",
     gone: (months) => `gone ${months}\u00a0months`,
-    pick: "Pick a name to see what happened.",
   },
   id: {
     title: "Mereka berhenti beli",
@@ -29,6 +27,5 @@ export const lostCustomersCopy: Localized<LostCustomersCopy> = {
     legendRegular: "Masih rutin",
     legendLost: "Sudah berhenti",
     gone: (months) => `berhenti ${months}\u00a0bulan`,
-    pick: "Pilih satu nama untuk melihat ceritanya.",
   },
 };

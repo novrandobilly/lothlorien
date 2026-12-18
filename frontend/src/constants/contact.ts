@@ -7,10 +7,15 @@ const AUDIT_MESSAGE: Localized = {
   id: "Halo Envien Studio, saya mau audit customer hilang yang gratis untuk bisnis saya.",
 };
 
+/** A WhatsApp chat with Envien Studio, with the first message already typed. */
+export function whatsappUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 /** The one call to action of the site: start the free audit in WhatsApp. */
 export const AUDIT_URL: Localized = {
-  en: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(AUDIT_MESSAGE.en)}`,
-  id: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(AUDIT_MESSAGE.id)}`,
+  en: whatsappUrl(AUDIT_MESSAGE.en),
+  id: whatsappUrl(AUDIT_MESSAGE.id),
 };
 
 export const AUDIT_LABEL: Localized = {

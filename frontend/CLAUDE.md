@@ -34,7 +34,7 @@ src/features/home/
         how-it-works.ts          Content in both languages and its types
       features/                  Components private to this section (PascalCase files)
         StepItem.tsx
-  components/                    Shared by sections of this page (ChairRow)
+  components/                    Shared by sections of this page
 ```
 
 The same shape applies at every depth: a feature is a folder with an `index.tsx`, optional `constants/`, and a `features/` folder for its children.
@@ -65,13 +65,15 @@ Don't copy these into new code.
 
 ## Languages
 
-English is the default (`/`, `/demo`), Indonesian lives under `/id` (`/id`, `/id/demo`). Build links with `localePath(locale, path)` from `lib/i18n.ts`. Indonesian copy addresses the reader as "Anda".
+English is the default (`/`), Indonesian lives under `/id`. Build links with `localePath(locale, path)` from `lib/i18n.ts`. Indonesian copy addresses the reader as "Anda".
 
-## Demo
+## Retention sample data
 
-`features/demo` is the four-scene demo used in pitches, at `/demo` (tennis court) and `/demo/supplier`. It shares sample data, the lost-value formula and the chair components with the homepage through `components/retention/`. `lost-value.ts` is the only place that computes amounts.
+`components/retention/` holds the sample businesses (tennis court and supplier), the lost-value formulas and the chair components. `lost-value.ts` is the only place that computes amounts, including the calculator's estimates. The old four-scene demo at `/demo` and the homepage sections between the hero and how-it-works (familiar-day, lost-value, first-clients, FAQ) were removed; they live in commit `86fac78` if one is needed again.
 
-`public/demo-sw.js` is a service worker that makes the demo open without internet after one visit. It only runs in production builds, so test offline with `yarn build && yarn start`.
+## Deliverables page
+
+`features/deliverables` is at `/deliverables` and `/id/deliverables`, linked from the header as Calculator. It shows what a client gets, one piece at a time. The first piece is the lost-customer calculator, a lead magnet whose audit button carries the owner's figures into WhatsApp. The owner picks the return share; never suggest a return rate.
 
 ## Other routes
 
@@ -79,9 +81,9 @@ English is the default (`/`, `/demo`), Indonesian lives under `/id` (`/id`, `/id
 
 ## Shared code
 
-- `components/ui/`: `ActionButton` (homepage and demo; variants `signal`, `solid`, `quiet`), `Button` (renders a `Link` when given `href`; variants `primary`, `secondary`, `outline`, `dark`, `ghost`), `Modal`, `Toast`, `EnvienLogo`
+- `components/ui/`: `ActionButton` (homepage; variants `signal`, `solid`, `quiet`), `Button` (renders a `Link` when given `href`; variants `primary`, `secondary`, `outline`, `dark`, `ghost`), `Modal`, `Toast`, `EnvienLogo`
 - `components/AuditCall.tsx`: the one call to action, the free audit in WhatsApp
-- `components/retention/`: sample businesses, lost-value formula, chairs, and the lost-customers scene
+- `components/retention/`: sample businesses, lost-value formulas, chairs, and the lost-customers scene (unused for now)
 - `constants/contact.ts` and `constants/navigation.ts`: WhatsApp, social links, header and footer copy
 - `context/`: `useToast` and `useModal`, mounted through `components/providers/AppProviders.tsx`
 - `lib/utils.ts`: `cn()` (`clsx` + `tailwind-merge`)
@@ -90,7 +92,7 @@ English is the default (`/`, `/demo`), Indonesian lives under `/id` (`/id`, `/id
 
 ## Styling
 
-Tailwind v4 is configured in CSS (`app/globals.css`); there is no `tailwind.config`. Styles are utility classes in JSX, and the homepage and demo use the tokens below. The case studies and academy predate them and use literal values.
+Tailwind v4 is configured in CSS (`app/globals.css`); there is no `tailwind.config`. Styles are utility classes in JSX, and the homepage uses the tokens below. The case studies and academy predate them and use literal values.
 
 - `bg-signal` (`#E95E28`) only for returned customers and the audit button, with `text-ink` on it
 - `data-light="night|ember|dusk|dawn|morning|day"` on a section sets its ground. Children use `text-(--soft)`, `border-(--line)`, `bg-(--panel)` and so on

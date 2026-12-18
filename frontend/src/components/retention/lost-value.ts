@@ -30,3 +30,26 @@ const numberFormat = {
 export function formatRupiah(amount: number, locale: Locale): string {
   return `Rp ${numberFormat[locale].format(amount)}`;
 }
+
+/** What an owner types into the calculator. All figures are their own rough numbers. */
+export interface LostEstimateInput {
+  lostCustomers: number;
+  spendPerPurchase: number;
+  purchasesPerYear: number;
+  monthsGone: number;
+}
+
+/** Same definition as `lostValue`, from rough totals: spend per month times the months gone. */
+export function estimateLostValue({ lostCustomers, spendPerPurchase, purchasesPerYear, monthsGone }: LostEstimateInput): number {
+  return Math.round(((lostCustomers * spendPerPurchase * purchasesPerYear) / 12) * monthsGone);
+}
+
+/** How many of the lost customers come back, if `share` of them do. The owner picks the share. */
+export function returningCustomers(lostCustomers: number, share: number): number {
+  return Math.round(lostCustomers * share);
+}
+
+/** A year of spending from the customers who come back, buying as they used to. */
+export function estimateYearlyReturn(input: LostEstimateInput, share: number): number {
+  return returningCustomers(input.lostCustomers, share) * input.spendPerPurchase * input.purchasesPerYear;
+}
