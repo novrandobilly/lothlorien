@@ -1,87 +1,74 @@
-import { LucideIcon, FileText, RefreshCw, HelpCircle } from "lucide-react";
+import type { Localized } from "@/lib/i18n";
 
 export interface FaqItem {
-  id: string;
   question: string;
   answer: string;
 }
 
-export interface FaqCategory {
-  id: string;
-  name: string;
-  icon: LucideIcon;
-  questions: FaqItem[];
+export interface FaqCopy {
+  title: string;
+  items: FaqItem[];
+  closingTitle: string;
+  closingBody: string;
 }
 
-export const faqCategories: FaqCategory[] = [
-  {
-    id: "process-delivery",
-    name: "Process & Delivery",
-    icon: FileText,
-    questions: [
+// Only states what has been decided. How audit data is stored and how long an audit takes
+// are open decisions (see PRODUCT.md), so no answer here promises either.
+export const faqCopy: Localized<FaqCopy> = {
+  en: {
+    title: "Before you send anything",
+    items: [
       {
-        id: "project-timeline",
-        question: "How long does a project actually take from start to finish?",
+        question: "What happens with my customer data?",
         answer:
-          "Timelines depend on scope complexity: Growth & Conversion landing pages take 1–2 weeks, internal tools take 2–4 weeks, and functional MVPs typically take 3–6 weeks. You receive an exact milestone schedule before any work begins.",
+          "We use it to find who stopped buying and what they were worth. Names and data of your customers never appear in a case study. If you want to know more about how we handle it, ask us before you send anything.",
       },
       {
-        id: "figma-designs",
-        question: "Do I need to have Figma designs ready before reaching out?",
+        question: "What does it cost?",
         answer:
-          "No. If you have designs ready, they can be implemented directly. If not, the project starts with wireframing and UI/UX design tailored to your brand and user flow before a single line of code is written.",
+          "The audit is free and comes before any deal. If you want to continue, we discuss the price with you in person. WhatsApp and server costs are yours.",
       },
       {
-        id: "kickoff-requirements",
-        question: "What do you need from my team before we kick off?",
+        question: "How much of my time does it take?",
         answer:
-          "A clear breakdown of the business problem, access to any existing brand assets (logos, copy, typography), third-party accounts (domain, hosting, payment gateways), and one dedicated point of contact for timely feedback.",
-      },
-    ],
-  },
-  {
-    id: "ownership-tech-stack",
-    name: "Ownership & Tech Stack",
-    icon: RefreshCw,
-    questions: [
-      {
-        id: "code-ip-ownership",
-        question: "Do I own 100% of the code and intellectual property?",
-        answer:
-          "Yes. Upon final payment, full intellectual property, design assets, and source code repositories are completely transferred to your organization with zero vendor lock-in.",
+          "For the audit, you send an Excel file or your transaction notes. After that, your regular part is reading and approving draft messages. Tidying the data, the setup and the upkeep are our work.",
       },
       {
-        id: "hosting-infrastructure",
-        question:
-          "Where will the web app be hosted, and who manages the infrastructure?",
+        question: "Will every customer come back?",
         answer:
-          "Everything is deployed on your own infrastructure (such as AWS, Supabase, Vercel, or a private VPS) so you retain full control. The initial environment setup, domain routing, and production deployment are handled entirely for you.",
+          "No. Some have moved, some have changed their minds. You will see who returned and how many rupiah that brought in, so you can judge for yourself whether it is worth it.",
       },
     ],
+    closingTitle: "Whose chair is empty at your place?",
+    closingBody:
+      "Send your Excel file or transaction notes. You get one page back: who left, and what they were worth in rupiah.",
   },
-  {
-    id: "scope-pricing-post-launch",
-    name: "Scope, Pricing, & Post-Launch",
-    icon: HelpCircle,
-    questions: [
+  id: {
+    title: "Sebelum Anda mengirim apa pun",
+    items: [
       {
-        id: "pricing-structure",
-        question: "How is pricing structured, and are there any hidden fees?",
+        question: "Data customer saya dipakai untuk apa?",
         answer:
-          "Projects run on a transparent, fixed-scope flat fee rather than open-ended hourly billing. Any third-party costs (domain registration, transactional email APIs, payment gateway transaction fees) are paid directly to the providers under your accounts.",
+          "Untuk mencari siapa yang berhenti beli dan berapa nilainya. Nama dan data customer Anda tidak pernah ditampilkan di case study. Kalau ingin tahu lebih jauh cara kami memperlakukannya, tanyakan dulu sebelum mengirim apa pun.",
       },
       {
-        id: "midway-scope-changes",
-        question: "What happens if I want to add new features midway?",
+        question: "Berapa biayanya?",
         answer:
-          "Minor tweaks that fit within the sprint are accommodated naturally. Substantial feature additions are documented, estimated separately, and scheduled either as a secondary phase or an adjusted milestone to keep the launch date protected.",
+          "Auditnya gratis, sebelum ada kesepakatan apa pun. Kalau Anda mau lanjut, harganya kita bahas langsung. Biaya WhatsApp dan server ditanggung Anda.",
       },
       {
-        id: "post-launch-warranty",
-        question: "What happens after launch if something breaks?",
+        question: "Berapa banyak waktu yang saya perlukan?",
         answer:
-          "Every delivery includes a complimentary 14 to 30-day post-launch warranty to monitor production, squash unexpected bugs, and ensure seamless operation under real user traffic. Long-term maintenance retainers are also available.",
+          "Untuk audit, Anda mengirim Excel atau catatan transaksi. Setelah itu, bagian rutin Anda adalah membaca dan menyetujui draft pesan. Merapikan data, memasang, dan merawat sistemnya kami yang kerjakan.",
+      },
+      {
+        question: "Apakah semua customer pasti balik?",
+        answer:
+          "Tidak. Ada yang pindah, ada yang memang berubah pikiran. Anda akan melihat siapa yang balik dan berapa rupiah yang masuk, jadi Anda bisa menilai sendiri apakah ini sepadan.",
       },
     ],
+    closingTitle: "Kursi siapa yang kosong di tempat Anda?",
+    closingBody:
+      "Kirim Excel atau catatan transaksi Anda. Anda terima satu halaman berisi siapa yang hilang dan berapa nilainya dalam rupiah.",
   },
-];
+};

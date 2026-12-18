@@ -1,74 +1,31 @@
-"use client";
-
-import React, { useState } from "react";
-import { faqCategories, FaqCategory } from "./constants";
-import { SectionHeader } from "./features/SectionHeader";
-import { CategoryNav } from "./features/CategoryNav";
-import { FaqAccordionItem } from "./features/FaqAccordionItem";
+import type { Locale } from "@/lib/i18n";
+import { faqCopy } from "./constants";
+import { ClosingCall } from "./features/ClosingCall";
 
 interface FaqSectionProps {
-  title?: string;
-  categories?: FaqCategory[];
-  className?: string;
+  locale: Locale;
 }
 
-export function FaqSection({
-  title = "Common Questions",
-  categories = faqCategories,
-  className = "",
-}: FaqSectionProps) {
-  const [activeCategoryId, setActiveCategoryId] = useState<string>(
-    categories[0]?.id || "",
-  );
-  const [openQuestionId, setOpenQuestionId] = useState<string | null>(null);
-
-  const activeCategory =
-    categories.find((cat) => cat.id === activeCategoryId) || categories[0];
-
-  const handleToggleQuestion = (id: string) => {
-    setOpenQuestionId((prev) => (prev === id ? null : id));
-  };
-
-  const handleSelectCategory = (id: string) => {
-    setActiveCategoryId(id);
-    setOpenQuestionId(null);
-  };
+export function FaqSection({ locale }: FaqSectionProps) {
+  const copy = faqCopy[locale];
 
   return (
-    <section
-      id="faq"
-      className={`scroll-mt-20 py-10 sm:py-14 lg:py-16 relative bg-[#fafaf9] ${className}`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <SectionHeader title={title} />
-
-        {/* Main 2-Column FAQ Panel matching site style */}
-        <div className="mt-8 sm:mt-10 lg:mt-12 rounded-2xl sm:rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-stone-300 hover:shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-2 sm:gap-y-3 lg:gap-10 items-start">
-            {/* Left Column: Category Navigation */}
-            <div className="w-full lg:col-span-4 flex flex-col justify-start">
-              <CategoryNav
-                categories={categories}
-                activeCategoryId={activeCategoryId}
-                onSelectCategory={handleSelectCategory}
-              />
+    <section data-light="day">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32">
+        <h2 className="display max-w-[16ch] text-[clamp(2.125rem,5vw,4rem)]">{copy.title}</h2>
+        <dl className="mt-10 border-b border-(--line) lg:mt-16">
+          {copy.items.map((item) => (
+            <div
+              key={item.question}
+              className="grid gap-x-16 gap-y-2 border-t border-(--line) py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:py-8"
+            >
+              <dt className="max-w-[24ch] text-2xl leading-tight font-semibold text-balance">{item.question}</dt>
+              <dd className="max-w-[62ch] text-lg leading-normal">{item.answer}</dd>
             </div>
-
-            {/* Right Column: Question Accordions List */}
-            <div className="w-full lg:col-span-8 flex flex-col pt-0">
-              <div className="flex flex-col min-h-55 sm:min-h-58.75 lg:min-h-61.25">
-                {activeCategory?.questions.map((q) => (
-                  <FaqAccordionItem
-                    key={q.id}
-                    item={q}
-                    isOpen={openQuestionId === q.id}
-                    onToggle={() => handleToggleQuestion(q.id)}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
+        </dl>
+        <div className="mt-24 lg:mt-40">
+          <ClosingCall title={copy.closingTitle} body={copy.closingBody} locale={locale} />
         </div>
       </div>
     </section>

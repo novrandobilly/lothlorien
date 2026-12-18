@@ -3,6 +3,112 @@
 @theme {
   --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Brand palette. Signal orange is only for customers who came back and for the audit CTA. */
+  --color-ink: #0e0b09;
+  --color-signal: #e95e28;
+  --color-signal-hover: #f2713d;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/*
+ * The room gets lighter from the first screen to the last.
+ * Set data-light on a section; children read the variables, so they work on any ground.
+ */
+@layer base {
+  [data-light] {
+    background-color: var(--ground);
+    color: var(--text);
+  }
+
+  [data-light="night"] {
+    --ground: #0e0b09;
+    --text: #ffffff;
+    --soft: #bdb3aa;
+    --line: #3a322c;
+    --hover: #1d1713;
+    --panel: #1d1713;
+    --seat: #e9e4de;
+    --seat-empty: #93887f;
+    --solid: #ffffff;
+    --on-solid: #0e0b09;
+  }
+
+  [data-light="ember"] {
+    --ground: #1a1310;
+    --text: #ffffff;
+    --soft: #c4b9b0;
+    --line: #463a32;
+    --hover: #2a201a;
+    --panel: #2a201a;
+    --seat: #eee9e4;
+    --seat-empty: #9d9187;
+    --solid: #ffffff;
+    --on-solid: #0e0b09;
+  }
+
+  [data-light="dusk"] {
+    --ground: #2a201a;
+    --text: #ffffff;
+    --soft: #cbc1b8;
+    --line: #54463c;
+    --hover: #382b23;
+    --panel: #382b23;
+    --seat: #f3f1ef;
+    --seat-empty: #a89b90;
+    --solid: #ffffff;
+    --on-solid: #0e0b09;
+  }
+
+  [data-light="dawn"] {
+    --ground: #d8d3ce;
+    --text: #0e0b09;
+    --soft: #4d443d;
+    --line: #b3aaa2;
+    --hover: #ccc6c0;
+    --panel: #ebe8e5;
+    --seat: #0e0b09;
+    --seat-empty: #7a6f66;
+    --solid: #0e0b09;
+    --on-solid: #ffffff;
+  }
+
+  [data-light="morning"] {
+    --ground: #f3f1ef;
+    --text: #0e0b09;
+    --soft: #564d46;
+    --line: #cfc9c3;
+    --hover: #e8e4e0;
+    --panel: #ffffff;
+    --seat: #0e0b09;
+    --seat-empty: #857a71;
+    --solid: #0e0b09;
+    --on-solid: #ffffff;
+  }
+
+  [data-light="day"] {
+    --ground: #ffffff;
+    --text: #0e0b09;
+    --soft: #5c534c;
+    --line: #dcd7d2;
+    --hover: #f3f1ef;
+    --panel: #f3f1ef;
+    --seat: #0e0b09;
+    --seat-empty: #8d837b;
+    --solid: #0e0b09;
+    --on-solid: #ffffff;
+  }
+
+  [data-light] :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  [data-light] ::selection {
+    background-color: var(--solid);
+    color: var(--on-solid);
+  }
 }
 
 html {
@@ -18,11 +124,6 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  background-image: 
-    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(16, 185, 129, 0.04) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(212, 175, 55, 0.04) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 50% at 50% 90%, rgba(16, 185, 129, 0.03) 0%, transparent 70%);
-  background-attachment: fixed;
 }
 
 @keyframes toastSlideIn {
@@ -61,3 +162,67 @@ body {
   scrollbar-width: none;
 }
 
+
+/* Wide enough for the whole hero photograph with text beside the chair. */
+@custom-variant wide (@media (min-width: 56rem) and (min-aspect-ratio: 5/4));
+
+/* The wide cut of Anek Latin echoes the logo. */
+@utility display {
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* The narrow cut keeps long rupiah amounts on one line. */
+@utility rupiah {
+  font-weight: 600;
+  font-stretch: 88%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Darkens only the lower left, so the faces above and the chair on the right stay clear. */
+.hero-shade {
+  background: linear-gradient(to top, #0e0b09, transparent 22%);
+}
+
+@media (min-width: 56rem) and (min-aspect-ratio: 5/4) {
+  .hero-shade {
+    background: linear-gradient(to right, rgb(14 11 9 / 0.84), rgb(14 11 9 / 0.64) 26%, transparent 48%);
+    mask-image: linear-gradient(to top, #000 48%, transparent 80%);
+  }
+}
+
+@keyframes lampWarmUp {
+  from {
+    opacity: 0.6;
+  }
+}
+
+.lamp-warm-up {
+  animation: lampWarmUp 1600ms var(--ease-out-strong);
+}
+
+/* New content settles into place from an already visible state. */
+@keyframes enterRise {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+}
+
+.enter-rise {
+  animation: enterRise 420ms var(--ease-out-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .enter-rise,
+  .lamp-warm-up {
+    animation: none;
+  }
+}

@@ -2,7 +2,7 @@
 
 # Envien Studio
 
-Company profile and landing page for Envien Studio, a solo-run digital product and web engineering studio (https://envienstudio.com). The site is copy- and design-driven, and it is mostly static content. The repo is named `lothlorien`.
+Company site of Envien Studio (https://envienstudio.com), a solo-run studio that helps business owners win back customers who quietly stopped buying. The site is copy- and design-driven, and it is mostly static content. Read `PRODUCT.md` before changing copy and `DESIGN.md` before changing the look. The repo is named `lothlorien`.
 
 - `frontend/`: the entire site. Next.js 16 App Router, React 19, TypeScript (strict), Tailwind CSS v4.
 - `backend/`: a placeholder reserved for PocketBase. Nothing is implemented, and the site has no data layer.
@@ -27,19 +27,14 @@ src/app/<route>/page.tsx         Thin route: renders one *PageFeature and nothin
 src/features/home/
   index.tsx                      HomePageFeature: page shell and section order only
   features/
-    services/                    One folder per page section (kebab-case)
-      index.tsx                  ServicesSection: layout and composition
+    how-it-works/                One folder per page section (kebab-case)
+      index.tsx                  HowItWorksSection: layout and composition
       constants/
-        index.ts                 Barrel: export * from "./services"
-        services.ts              Content and its types (ServiceItem, servicesData)
+        index.ts                 Barrel: export * from "./how-it-works"
+        how-it-works.ts          Content in both languages and its types
       features/                  Components private to this section (PascalCase files)
-        SectionHeader.tsx
-        ServiceCard.tsx
-    products/
-      components/                Shared by sibling sub-features of this section
-      features/ProductShowcase/  A sub-feature with children repeats the same shape
-        index.tsx
-        features/
+        StepItem.tsx
+  components/                    Shared by sections of this page (ChairRow)
 ```
 
 The same shape applies at every depth: a feature is a folder with an `index.tsx`, optional `constants/`, and a `features/` folder for its children.
@@ -47,15 +42,15 @@ The same shape applies at every depth: a feature is a folder with an `index.tsx`
 ### How the structure maps to SOLID
 
 - **Single responsibility**: `index.tsx` lays out and composes. `constants/` holds copy, data, and types. Each file in `features/` renders one thing. Page shells only decide section order.
-- **Open/closed**: sections take optional props that default to their constants (`items = servicesData`, `title = "Services"`, `className = ""`). Change content by editing data, not JSX.
-- **Interface segregation**: components declare a small local `interface XProps` and receive only what they use, such as `service` or `avatarSrc`/`name`/`role`.
+- **Open/closed**: sections take a `locale` and read their copy from constants. Change content by editing data, not JSX.
+- **Interface segregation**: components declare a small local `interface XProps` and receive only what they use, such as `step` or `title`/`items`.
 - **Dependency direction**: parents import children, and children receive data through props. Leaves import types from `../constants`, not the section's data.
 
 ### Rules for new code
 
-- Add a section by creating `features/home/features/<name>/` in the shape above, then placing it in `features/home/index.tsx`. Add a nav link in `components/Header.tsx` if it needs one, using the `/#anchor` form so it works from other routes.
-- Keep user-facing copy in `constants/`, not inline in JSX.
-- Each section has its own `SectionHeader` rather than a shared one, because the sections differ in color and copy.
+- Add a section by creating `features/home/features/<name>/` in the shape above, then placing it in `features/home/index.tsx`.
+- Keep user-facing copy in `constants/`, not inline in JSX, and always in both languages as `Localized<T>`.
+- Sections write their own heading with the `display` utility rather than a shared header component.
 - Put code in the narrowest scope that uses it: the section's `features/`, then the section's `components/`, then `src/components/` only when used across pages.
 - Use relative imports inside a feature and `@/` for anything outside it.
 - Use named exports. Section and page `index.tsx` files also add a default export, and `app/` routes import the named one.
@@ -65,17 +60,29 @@ The same shape applies at every depth: a feature is a folder with an `index.tsx`
 
 Don't copy these into new code.
 
-- `components/Footer.tsx` imports from `features/home/...`, so shared code depends on a feature.
 - `features/projects/bagels` imports `BagelIcon` from `features/home/icons`.
 - `src/constants/index.ts` re-exports feature constants but has no consumers. Import from the feature's own `constants/`.
 
+## Languages
+
+English is the default (`/`, `/demo`), Indonesian lives under `/id` (`/id`, `/id/demo`). Build links with `localePath(locale, path)` from `lib/i18n.ts`. Indonesian copy addresses the reader as "Anda".
+
+## Demo
+
+`features/demo` is the four-scene demo used in pitches, at `/demo` (tennis court) and `/demo/supplier`. It shares sample data, the lost-value formula and the chair components with the homepage through `components/retention/`. `lost-value.ts` is the only place that computes amounts.
+
+`public/demo-sw.js` is a service worker that makes the demo open without internet after one visit. It only runs in production builds, so test offline with `yarn build && yarn start`.
+
 ## Other routes
 
-`features/projects/{kickserve,bagels,online-assessment}` use the same shape for the `/projects/*` case studies. Each has a `*PageFeature` that renders `Header`, `Footer`, and its content. Shared types are in `features/projects/types.ts`.
+`features/projects/{kickserve,bagels,online-assessment}` use the same shape for the `/projects/*` case studies. Each has a `*PageFeature` that renders `Header`, `Footer`, and its content. They link back to `/#work` and `/#products`, which are ids in the footer. Shared types are in `features/projects/types.ts`.
 
 ## Shared code
 
-- `components/ui/`: `Button` (renders a `Link` when given `href`; variants `primary`, `secondary`, `outline`, `dark`, `ghost`), `Modal`, `Toast`, `EnvienLogo`
+- `components/ui/`: `ActionButton` (homepage and demo; variants `signal`, `solid`, `quiet`), `Button` (renders a `Link` when given `href`; variants `primary`, `secondary`, `outline`, `dark`, `ghost`), `Modal`, `Toast`, `EnvienLogo`
+- `components/AuditCall.tsx`: the one call to action, the free audit in WhatsApp
+- `components/retention/`: sample businesses, lost-value formula, chairs, and the lost-customers scene
+- `constants/contact.ts` and `constants/navigation.ts`: WhatsApp, social links, header and footer copy
 - `context/`: `useToast` and `useModal`, mounted through `components/providers/AppProviders.tsx`
 - `lib/utils.ts`: `cn()` (`clsx` + `tailwind-merge`)
 - `lib/analytics.ts`: `trackEvent()` for GA4. It has no callers yet.
@@ -83,15 +90,24 @@ Don't copy these into new code.
 
 ## Styling
 
-Tailwind v4 is configured in CSS (`app/globals.css`); there is no `tailwind.config`. Styles are utility classes in JSX, and there are no design tokens, so colors are written as literal values.
+Tailwind v4 is configured in CSS (`app/globals.css`); there is no `tailwind.config`. Styles are utility classes in JSX, and the homepage and demo use the tokens below. The case studies and academy predate them and use literal values.
 
-- Brand accent: `#f26522`, hover `#e05616`
+- `bg-signal` (`#E95E28`) only for returned customers and the audit button, with `text-ink` on it
+- `data-light="night|ember|dusk|dawn|morning|day"` on a section sets its ground. Children use `text-(--soft)`, `border-(--line)`, `bg-(--panel)` and so on
+- `display` for headings, `rupiah` for amounts of money, `wide:` for the full hero layout
+- `brandFont.className` (Anek Latin) on the page shell
+
+Case studies only:
+
+- Accent: `#f26522`, hover `#e05616`
 - Neutrals: the `stone` scale
 - Section backgrounds: `#fafaf9` (light), `#f4f3ee` (warm), `bg-stone-950` (dark)
 - Fonts: Plus Jakarta Sans (`font-sans`) for most text, Cormorant Garamond (`font-serif`, italic) for accents such as service numbers
-- Section skeleton: `<section id="..." className="scroll-mt-20 ...">` wrapping `max-w-7xl mx-auto px-6 sm:px-8 lg:px-12`
-- Section spacing: usually `py-10 sm:py-14 lg:py-16`
-- Layouts are mobile-first. Some components render separate mobile and desktop markup using `md:hidden` and `hidden md:block`.
+
+Everywhere:
+
+- Section skeleton: `<section data-light="...">` wrapping `mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32`
+- Layouts are mobile-first.
 - Icons come from `lucide-react`. Custom ones live in `features/home/icons.tsx`.
 - Remote images must be allowed in `next.config.ts`. Only `images.unsplash.com` is today.
 
@@ -100,7 +116,7 @@ Tailwind v4 is configured in CSS (`app/globals.css`); there is no `tailwind.conf
 Commented-out or unmounted code here is intentional, so don't remove it as cleanup.
 
 - `features/home/features/digital-storefront`: kept for a future multi-product showcase
-- `features/home/features/hero-section/index.tsx`: commented-out hero variants are copy experiments to switch between
+- `features/home/features/hero-section`: the previous hero, unmounted. Its commented-out variants are copy experiments. The live hero is `empty-chair-hero`
 - `hero-section/features/VisualCard.tsx` and `constants/visual-cards.tsx`: currently unused by the hero
 
 ## Housekeeping

@@ -2,10 +2,13 @@ import type { Metadata, Viewport } from "next";
 
 export const SITE_URL = "https://envienstudio.com";
 export const SITE_NAME = "Envien Studio";
-export const SITE_TITLE = "Envien Studio | We listen your vision, we build together.";
+export const SITE_TITLE = "Envien Studio | We bring them back";
 export const SITE_DESCRIPTION =
-  "Great products are never built from guesswork. When clarity leads the architecture, growth naturally follows.";
+  "IT and AI for business growth. We help owners find the customers who quietly stopped buying, and win them back.";
+// Share image of the academy and the case studies.
 export const DEFAULT_OG_IMAGE = "https://envienstudio.com/og-hero.png";
+// Share image of the homepage and the demo.
+export const HOME_OG_IMAGE = "https://envienstudio.com/og-empty-chair.jpg";
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-5K6WQY6652";
 
@@ -20,9 +23,6 @@ export const siteMetadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   manifest: "/site.webmanifest",
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
   openGraph: {
     type: "website",
     locale: "en_US",

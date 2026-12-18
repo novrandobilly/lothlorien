@@ -14,12 +14,16 @@ const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
+  // Only the case studies use it, so other pages should not fetch it up front.
+  preload: false,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  // Only the case studies use it, so other pages should not fetch it up front.
+  preload: false,
 });
 
 export const viewport: Viewport = siteViewport;

@@ -7,7 +7,7 @@ export function BagelsPageFeature() {
   return (
     <div className="min-h-screen flex flex-col bg-[#090b10] text-[#f5f2eb] selection:bg-amber-400/20 selection:text-amber-200">
       {/* Navigation */}
-      <Header />
+      <Header tone="onDark" />
 
       {/* Main Content: Case Study Container */}
       <main className="flex-1">
