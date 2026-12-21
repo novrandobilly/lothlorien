@@ -2,16 +2,17 @@ import type { Metadata, Viewport } from "next";
 
 export const SITE_URL = "https://envienstudio.com";
 export const SITE_NAME = "Envien Studio";
-export const SITE_TITLE = "Envien Studio | We bring them back";
+export const SITE_TITLE = "Envien Studio: guide AI untuk pemilik bisnis";
 export const SITE_DESCRIPTION =
-  "IT and AI for business growth. We help owners find the customers who quietly stopped buying, and win them back.";
-// Share image of the academy and the case studies.
+  "Guide gratis untuk memasang AI di bisnis. Envien mencobanya dulu, baru menuliskannya.";
+// Share image of the webinar page only.
 export const DEFAULT_OG_IMAGE = "https://envienstudio.com/og-hero.png";
-// Share image of the homepage.
-export const HOME_OG_IMAGE = "https://envienstudio.com/og-empty-chair.jpg";
+// Share image of everything else.
+export const CITY_OG_IMAGE = `${SITE_URL}/og-kota.jpg`;
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-5K6WQY6652";
 
+// The webinar page uses this one. The new pages set their own in (site)/layout.tsx.
 export const siteViewport: Viewport = {
   themeColor: "#0c0a09",
   width: "device-width",
@@ -25,25 +26,18 @@ export const siteMetadata: Metadata = {
   manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: SITE_TITLE,
-      },
-    ],
+    images: [{ url: CITY_OG_IMAGE, width: 1200, height: 630, alt: SITE_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
+    images: [CITY_OG_IMAGE],
   },
   icons: {
     icon: [
@@ -61,32 +55,20 @@ export const siteStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "ProfessionalService"],
+      "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
-      image: DEFAULT_OG_IMAGE,
       description: SITE_DESCRIPTION,
-      founder: {
-        "@type": "Person",
-        name: "Novrando Billy",
-        jobTitle: "Senior Frontend Engineer & UX Architect",
-      },
-      sameAs: [
-        "https://github.com/jacktfz",
-        "https://linkedin.com/in/novrandobilly",
-      ],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      publisher: {
-        "@id": `${SITE_URL}/#organization`,
-      },
-      inLanguage: "en-US",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "id-ID",
     },
   ],
 };

@@ -1,26 +1,38 @@
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { brandFont } from "@/constants/typography";
-import type { Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
-import { EmptyChairHero } from "./features/empty-chair-hero";
-import { HowItWorksSection } from "./features/how-it-works";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import type { Locale } from "@/lib/locale";
+import { homeCopy } from "./constants";
+import { CitySection } from "./features/city";
+import { ClosingSection } from "./features/closing";
+import { GuideListSection } from "./features/guide-list";
+import { ServiceSection } from "./features/service";
 
 interface HomePageFeatureProps {
-  locale?: Locale;
+  locale: Locale;
 }
 
-/** One room, from dark to light: each section sits on a brighter ground than the last. */
-export function HomePageFeature({ locale = "en" }: HomePageFeatureProps) {
+export function HomePageFeature({ locale }: HomePageFeatureProps) {
+  const { hero } = homeCopy[locale];
+
   return (
-    <div lang={locale} className={cn(brandFont.className, "relative text-[17px] leading-normal")}>
-      <Header locale={locale} tone="onDark" translatedPath="/" />
+    <>
+      <div className="bg-mint">
+        <SiteHeader locale={locale} />
+      </div>
       <main>
-        <EmptyChairHero locale={locale} />
-        <HowItWorksSection locale={locale} />
+        <div className="gutter bg-mint pt-[clamp(36px,5vw,64px)] pb-[clamp(8px,2vw,20px)]">
+          <h1 className="heading max-w-[11em] text-[clamp(46px,6vw,77px)] leading-[.98] text-balance">
+            {hero.title}
+          </h1>
+          <p className="mt-4 max-w-[27em] text-[22px] leading-[1.42]">{hero.text}</p>
+        </div>
+        <CitySection locale={locale} />
+        <GuideListSection locale={locale} />
+        <ServiceSection locale={locale} />
+        <ClosingSection locale={locale} />
       </main>
-      <Footer locale={locale} />
-    </div>
+      <SiteFooter locale={locale} />
+    </>
   );
 }
 

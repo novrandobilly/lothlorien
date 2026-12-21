@@ -1,11 +1,11 @@
 {
   "name": "Envien Studio",
   "short_name": "Envien Studio",
-  "description": "IT and AI for business growth. We help owners win back customers who quietly stopped buying.",
+  "description": "Guide gratis untuk memasang AI di bisnis. Envien mencobanya dulu, baru menuliskannya.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c0a09",
-  "theme_color": "#0c0a09",
+  "background_color": "#B4E2D2",
+  "theme_color": "#B4E2D2",
   "icons": [
     {
       "src": "/favicon-32x32.png",
