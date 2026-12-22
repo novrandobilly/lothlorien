@@ -1,6 +1,6 @@
-import { GuideTile } from "@/components/site/GuideTile";
 import type { GuideSlug } from "@/constants/guides";
 import type { Locale } from "@/lib/locale";
+import { GuideTile } from "./features/GuideTile";
 
 interface RelatedGuidesProps {
   title: string;

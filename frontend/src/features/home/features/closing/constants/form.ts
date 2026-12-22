@@ -25,7 +25,7 @@ export const formCopy: Localized<FormCopy> = {
     email: "Email",
     phone: "Nomor HP",
     story: "Kondisi dan harapanmu",
-    hint: "Pilih yang cocok, atau tulis sendiri.",
+    hint: "Bingung mulai? Klik salah satu.",
     placeholder:
       "Contoh: usaha katering, tim 5 orang. Pesanan masih dicatat manual dari chat, dan saya ingin itu lebih rapi.",
     suggestions: [
@@ -64,7 +64,7 @@ export const formCopy: Localized<FormCopy> = {
     email: "Email",
     phone: "Phone number",
     story: "Where you are and what you hope for",
-    hint: "Pick what fits, or write your own.",
+    hint: "Not sure where to start? Pick one.",
     placeholder:
       "Example: a catering business, team of 5. Orders are still copied from chat by hand, and I want that to be tidier.",
     suggestions: [

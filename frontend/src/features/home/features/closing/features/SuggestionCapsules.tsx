@@ -24,14 +24,14 @@ export function SuggestionCapsules({
   return (
     <div role="group" aria-label={hint}>
       <p>{hint}</p>
-      <div className="mt-1.5 mb-2 flex flex-wrap gap-1.5">
+      <div className="mt-1.5 mb-2.5 flex flex-wrap gap-1.5">
         {suggestions.map(({ label, sentence }) => (
           <button
             key={label}
             type="button"
             aria-pressed={story.includes(sentence)}
             onClick={() => toggle(sentence)}
-            className="min-h-9 rounded-full border-[1.5px] border-ink bg-white px-3 text-[15px] font-bold transition-colors aria-pressed:bg-ink aria-pressed:text-white motion-reduce:transition-none [@media(hover:hover)]:not-aria-pressed:hover:bg-mint-soft"
+            className="min-h-7 rounded-full bg-white px-2.5 text-[13px] font-semibold shadow-[0_1px_3px_rgb(31_66_73/.12)] transition-colors aria-pressed:bg-mint aria-pressed:shadow-none motion-reduce:transition-none [@media(hover:hover)]:not-aria-pressed:hover:bg-mint-soft"
           >
             {label}
           </button>

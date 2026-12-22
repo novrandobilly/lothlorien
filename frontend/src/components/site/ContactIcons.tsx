@@ -19,7 +19,7 @@ export function ContactIcons() {
             {...(href.startsWith("http") && { target: "_blank", rel: "noopener" })}
             aria-label={name}
             title={name}
-            className="grid size-11 place-items-center rounded-full text-black transition-colors hover:text-[#A3431A] motion-reduce:transition-none"
+            className="grid size-11 place-items-center rounded-full transition-opacity hover:opacity-70 motion-reduce:transition-none"
           >
             <Icon className="size-5" />
           </a>

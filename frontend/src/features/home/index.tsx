@@ -42,7 +42,7 @@ export function HomePageFeature({ locale }: HomePageFeatureProps) {
         <ServiceSection locale={locale} />
         <ClosingSection locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} sunny />
     </>
   );
 }

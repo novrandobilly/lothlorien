@@ -1,8 +1,6 @@
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { GuideName } from "@/components/site/GuideName";
+import { GuideRow } from "@/components/site/GuideRow";
 import { PillLink } from "@/components/site/PillLink";
-import { GUIDE_SLUGS, guideCatalog, guidePath } from "@/constants/guides";
+import { GUIDE_SLUGS } from "@/constants/guides";
 import { localePath, type Locale } from "@/lib/locale";
 import { guideListCopy } from "./constants";
 
@@ -27,30 +25,7 @@ export function GuideListSection({ locale }: GuideListSectionProps) {
       </div>
       <ul className="border-b-2 border-line">
         {GUIDE_SLUGS.map((slug) => (
-          <li key={slug} className="border-t-2 border-line">
-            <Link
-              href={guidePath(locale, slug)}
-              className="group flex items-center justify-between gap-x-5 py-4 hover:text-[#A3431A]"
-            >
-              <span>
-                <span className="heading block text-[21px] leading-[1.1] sm:text-[27px]">
-                  <GuideName
-                    name={guideCatalog[slug].name}
-                    iconSize={26}
-                    className="gap-x-2 gap-y-1 sm:gap-x-2.5"
-                  />
-                </span>
-                <span className="mt-1 block text-lg leading-snug">
-                  {guideCatalog[slug].summary[locale]}
-                </span>
-              </span>
-              <ChevronRight
-                aria-hidden
-                strokeWidth={2.5}
-                className="size-8 flex-none transition-transform duration-200 ease-out-soft group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
-          </li>
+          <GuideRow key={slug} locale={locale} slug={slug} />
         ))}
       </ul>
     </section>

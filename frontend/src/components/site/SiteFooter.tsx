@@ -1,29 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "@/assets/envienstudio-logo-colored.svg";
+import coloredLogo from "@/assets/envienstudio-logo-colored.svg";
+import whiteLogo from "@/assets/envienstudio-logo-white.svg";
 import { GUIDE_SLUGS, guideCatalog, guidePath } from "@/constants/guides";
 import { SITE_NAME } from "@/constants/metadata";
 import { navigationCopy } from "@/constants/navigation";
 import { localePath, type Locale } from "@/lib/locale";
 import { ContactIcons } from "./ContactIcons";
 
-const LINK_CLASS = "inline-block py-1 hover:text-[#A3431A]";
+const LINK_CLASS = "inline-block py-1 underline-offset-4 hover:underline";
 
 interface SiteFooterProps {
   locale: Locale;
+  /** Yellow and without the tagline: for the homepage, where the night city is right above. */
+  sunny?: boolean;
 }
 
-export function SiteFooter({ locale }: SiteFooterProps) {
+export function SiteFooter({ locale, sunny = false }: SiteFooterProps) {
   const { links, homeLabel, footer } = navigationCopy[locale];
 
   return (
-    <footer className="gutter flex flex-wrap justify-between gap-x-16 gap-y-9 bg-white py-11 text-[17px]">
+    <footer
+      className={`gutter flex flex-wrap justify-between gap-x-16 gap-y-9 py-12 text-[17px] ${sunny ? "bg-sun" : "on-dark bg-ink text-white"}`}
+    >
       <div>
         <Link href={localePath(locale, "/")} aria-label={homeLabel} className="inline-block">
-          <Image src={logo} alt="" className="h-12 w-auto" />
+          <Image src={sunny ? coloredLogo : whiteLogo} alt="" className="h-12 w-auto" />
         </Link>
-        <p className="heading mt-3 text-[21px] leading-snug">{footer.tagline}</p>
-        <p className="mt-1 text-[15px]">
+        {!sunny && <p className="heading mt-3 text-[21px] leading-snug">{footer.tagline}</p>}
+        <p className={`text-[15px] ${sunny ? "mt-3" : "mt-1"}`}>
           © {new Date().getFullYear()} {SITE_NAME}
         </p>
       </div>
