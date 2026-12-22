@@ -4,27 +4,37 @@ Kota di homepage adalah gambar yang di-render dari skrip Blender `kota.py`. Untu
 
 ## Yang dibutuhkan
 
-- Python 3.11 atau lebih baru
-- `pip install bpy` (Blender sebagai modul Python, versi 4.x atau 5.x)
+Di Mac Envien sudah terpasang: `bpy` 5.2 di `~/.venvs/blender` (Python 3.13 dari Homebrew).
+
+Di komputer lain: Python 3.13, lalu `pip install bpy==5.2.6`. Versi Python harus persis cocok dengan versi `bpy`.
 
 ## Perintah
 
 ```
+PY=~/.venvs/blender/bin/python
+
+# lihat cepat (10 detik)
+$PY kota.py 1600 560 8 /tmp/kota.png
+
+# hanya posisi bubble dan jalur jalan, tanpa render
+$PY kota.py 4000 1400 8 /tmp/kota.png pos
+
 # kota siang (hero), lalu crop seperti di bawah
-python kota.py 4000 1400 32 kota-siang
+$PY kota.py 4000 1400 32 /tmp/kota-siang.png
 
-# hanya posisi bubble dan jalur jalan, tanpa render (cepat)
-python kota.py 4000 1400 8 kota-siang pos
-
-# kota malam (penutup)
-python kota.py 2400 1080 32 kota-malam senja
+# kota malam (penutup), tidak perlu di-crop
+$PY kota.py 2000 900 32 /tmp/kota-malam.png senja
 ```
 
 Argumennya berurutan: `lebar tinggi samples namaFile [mode]`.
 
 ## Setelah render kota siang
 
-Gambar hero di-crop dari 20% sampai 98% tingginya: 1400 px menjadi 1092 px.
+Gambar hero di-crop dari 20% sampai 98% tingginya: 1400 px menjadi 1092 px. Dari folder `frontend/`:
+
+```
+node -e "const s=require('sharp');s('/tmp/kota-siang.png').extract({left:0,top:280,width:4000,height:1092}).webp({quality:82}).toFile('src/assets/city/kota-siang.webp');s('/tmp/kota-malam.png').webp({quality:82}).toFile('src/assets/city/kota-malam.webp')"
+```
 
 Koordinat y di file `.json` hasil render juga harus disesuaikan dengan crop itu:
 
@@ -32,12 +42,12 @@ Koordinat y di file `.json` hasil render juga harus disesuaikan dengan crop itu:
 y_baru = (y - 0.20) / 0.78
 ```
 
-Hasilnya disalin ke `data/kota.json`.
+Hasilnya disalin ke `frontend/src/features/home/features/city/constants/kota.json`: `_path` menjadi `roadPath.points`, `_t` menjadi `roadIndex`, sisanya menjadi `pin`. Beberapa `pin` lalu digeser sedikit supaya bubble tidak menutupi atap.
 
-Render di CPU makan waktu sekitar 3–4 menit.
+`data/kota.json` dan gambar di `assets/` adalah versi awal dengan sepuluh bisnis.
 
 ## Di mana bangunan diatur
 
-- Enam bangunan awal ada di bagian `# 1 toko` sampai `# 6 kantor`.
-- Empat bangunan tambahan ada di fungsi `tambah(...)`.
-- Posisi bangunan diatur lewat `group(x, y, rotasi)`.
+- Tiap bangunan punya fungsi sendiri: `b_olahraga`, `b_kafe`, `b_selfdev`, `b_konsultan`, `b_keuangan`.
+- Posisi, rotasi, dan skalanya diatur di baris `taruh(kunci, fungsi, x, y, rotasi, skala, titikBubble)`.
+- Pohon, lampu, bangku, dan orang ada di bagian `# jalan & isi`.

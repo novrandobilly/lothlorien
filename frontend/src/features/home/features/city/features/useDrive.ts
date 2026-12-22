@@ -3,7 +3,7 @@ import { carPose, driveDuration, easeInOutQuad } from "../constants";
 
 /**
  * Drives the car along the road. Each frame writes to the DOM directly,
- * so the ten bubbles do not re-render sixty times a second.
+ * so the bubbles do not re-render sixty times a second.
  */
 export function useDrive(startIndex: number) {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -47,3 +47,5 @@ export function useDrive(startIndex: number) {
 
   return { layerRef, carRef, initialPose, duration, driveTo };
 }
+
+export type Drive = Omit<ReturnType<typeof useDrive>, "driveTo">;

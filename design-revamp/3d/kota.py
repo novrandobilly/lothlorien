@@ -104,59 +104,30 @@ def b_olahraga(x,y):
         for yy in(-2.25,1.45):cyl(xx,yy,0,.035,1.1,ST,.01)
     for yy in(-2.25,1.45):box(2.0,yy,1.05,3.0,.04,.05,ST,.0)
     return 6.0
-# 1 toko
-g=group(-10.4,1.1,14);P['toko']=(0,-1,2.9);box(0,0,0,3.4,2.7,2.7,YE,.1);box(0,0,2.7,3.6,2.9,.22,CR,.06);box(0,-1.2,2.92,2.5,.16,.62,RD,.06)
-win(-.62,-1.36,.75,1.6,1.0);door(1.1,-1.37);awn(-.1,-1.38,2.12,3.1,RD);box(-.7,-1.85,0,1.7,.6,.45,WD,.04)
-for i,c in enumerate([OR,YE,GR,RD,PK]*2):
-    ball(-1.38+.3*(i%5)+.05,-1.97+.26*(i//5),.52,.13,c)
-pot(1.75,-1.65);orang(.55,-2.2,BL)
-# 2 katering
-g=group(-6.1,.2,7);P['katering']=(0,-1,3);box(0,0,0,3.3,2.8,2.35,PK,.1)
-cyl(0,0,2.3,2.55,1.25,RD,.06,r2=.25,v=4,rot=(0,0,math.radians(45)));cyl(1.0,.5,2.6,.2,1.35,CR)
-for i in range(4):ball(1.02+.16*i,.5-.05*i,4.2+.36*i,.17+.085*i,'#FFFFFF')
-win(-.5,-1.41,.85,1.9,.85);door(1.12,-1.42,c=BL);box(-.5,-1.7,.72,2.2,.55,.1,WD,.03)
-for i in range(4):cyl(-1.25+.5*i,-1.72,.82,.16,.12,[CR,YE,CR,OR][i]);ball(-1.25+.5*i,-1.72,.95,.12,[GR,RD,OR,GR][i],(1,1,.6))
-orang(-.2,-2.65,CR);orang(.75,-2.3,DG)
-# 3 klinik
-g=group(-1.75,-.35,2);P['klinik']=(0,-1,4.3);box(0,0,0,3.1,2.7,3.9,CR,.1);box(0,0,3.9,3.3,2.9,.2,GR,.06);box(0,-1.42,1.95,3.2,.2,.16,GR,.04)
-win(-.85,-1.36,.65,1,.95);win(-.85,-1.36,2.4,1,.95);win(.75,-1.36,2.4,1,.95,False);door(.75,-1.37,.95,1.45,'#7FB2C4')
-box(1.05,-1.5,3.3,.2,.14,.56,GR,.03);box(1.05,-1.5,3.48,.56,.14,.2,GR,.03)
-pot(-1.45,-1.75,1.15,CR);pot(1.5,-1.75,1.15,CR);orang(.2,-2.3,'#FFFFFF');orang(-.45,-2.5,OR)
-# 4 bengkel
-g=group(2.75,-.3,-3);P['bengkel']=(0,-1,3.1)
-box(-1.65,0,0,.25,3,2.5,BL,.06);box(1.65,0,0,.25,3,2.5,BL,.06);box(0,1.4,0,3.4,.25,2.5,BL,.06);box(0,-1.42,2.0,3.5,.25,.55,BL,.06)
-box(-.9,0,2.62,2.05,3.3,.16,INK,.05,rot=(0,math.radians(-17),0));box(.9,0,2.62,2.05,3.3,.16,INK,.05,rot=(0,math.radians(17),0))
-for i in range(4):box(0,-1.3,1.62+.11*i,3.0,.07,.1,ST,.03)
-box(0,-.2,0,1.35,2.3,.16,INK,.03)
-box(0,-.35,.28,1.3,2.35,.5,OR,.16);box(0,-.1,.74,1.12,1.25,.45,CR,.16)
-for a in(-.62,.62):
-    for b in(-1.15,.45):cyl(a,b,.12,.25,.18,INK,.05,rot=(0,math.radians(90),0))
-for a in(-.42,.42):ball(a,-1.52,.55,.11,GL,emit=2)
-ban(2.15,-1.3,4);ban(2.65,-1.0,2);orang(-1.3,-2.15,BL);box(-2.15,-1.3,0,.5,.6,.75,RD,.06);ball(0,0,2.3,.16,GL,emit=14)
-# 5 gudang
-g=group(7.3,.45,-9);P['gudang']=(0,-1,3.2);box(0,0,0,3.9,2.9,1.9,GR,.08)
-cyl(0,0,.45,1.95,2.95,DG,.05,rot=(math.radians(90),0,0),v=72);cyl(0,1.5,.45,2.06,.14,CR,.04,rot=(math.radians(90),0,0),v=72);cyl(0,-1.4,.45,2.06,.14,CR,.04,rot=(math.radians(90),0,0),v=72);cyl(0,-1.47,.45,1.9,.06,GR,.01,rot=(math.radians(90),0,0),v=72)
-box(-.2,-1.46,0,2.2,.1,1.6,CR,.03);box(-.2,-1.48,.0,1.95,.1,1.45,INK,.03)
-for a in[(-.9,-1.9,0,.55,.2),(-.35,-1.95,0,.45,-.1),(-.85,-1.9,.45,.4,-.2),(.35,-2.05,0,.5,.3),(-.35,-1.9,.37,.32,.4),(.95,-1.85,0,.4,0)]:kardus(*a)
-orang(1.5,-2.2,YE)
-box(2.9,-1.9,.25,1.15,2.1,1.2,CR,.14);box(2.9,-3.1,.25,1.1,.7,.85,OR,.14);box(2.9,-3.42,.62,.9,.1,.38,'#7FB2C4',.04,rough=.2)
-for a in(2.36,3.44):
-    for b in(-2.95,-1.3):cyl(a,b,.12,.25,.16,INK,.05,rot=(0,math.radians(90),0))
-# 6 kantor
-g=group(12,2.0,-17);P['kantor']=(0,-1,6.2);box(0,0,0,3.1,2.8,5.4,OR,.1);box(0,0,5.4,3.3,3,.2,CR,.06)
-for r in range(3):
-    for c in range(3):win(-.95+.95*c,-1.41,1.8+1.2*r,.6,.72,(r*3+c)%4!=1)
-door(0,-1.42,1.1,1.4,INK);box(0,-1.8,1.45,1.6,.9,.12,CR,.04)
-for a in(-.3,.3):
-    for b in(-.1,.5):box(.75+a,b,5.6,.08,.08,.6,INK,.01)
-cyl(.75,.2,6.2,.5,.95,BL,.1);cyl(.75,.2,7.12,.5,.2,BL,.04,r2=.12);pot(-1.15,-1.8,1.2);pot(1.15,-1.8,1.2)
-# bisnis tambahan di kedua ujung
-def tambah(key,fnc,x,y,r,top):
-    fnc(x,y);cur[0].rotation_euler.z=math.radians(r);P[key]=top;GRP[key]=cur[0];cur[0]=None
-tambah('olahraga',b_olahraga,-21.0,4.2,24,(-.9,-1.2,3.2))
-tambah('kafe',b_kafe,-15.4,2.5,18,(0,-1,3.6))
-tambah('konsultan',b_konsultan,16.7,3.1,-21,(0,-1,5.1))
-tambah('keuangan',b_keuangan,21.6,5.0,-25,(0,-1,4.6))
+def b_selfdev(x,y):
+    # pusat belajar: buku terbuka dan tunas di atap, kelas kecil di halaman
+    group(x,y,0);box(0,0,0,3.8,2.8,2.7,YE,.1);box(0,0,2.7,4.0,3.0,.22,CR,.06)
+    win(-.75,-1.41,.7,1.7,1.3);door(1.05,-1.42,.85,1.5,BL);box(1.05,-1.75,1.72,1.3,.8,.1,BL,.04)
+    for a in(-1,1):
+        box(a*.78,-.35,2.95,1.6,.14,1.2,BL,.04,rot=(math.radians(-16),0,math.radians(a*14)))
+        box(a*.74,-.47,3.03,1.42,.14,1.06,'#FFFFFF',.03,rot=(math.radians(-16),0,math.radians(a*14)))
+        for k in range(3):box(a*.76,-.62+.09*k,3.24+.26*k,.95,.05,.07,ST,.01,rot=(math.radians(-16),0,math.radians(a*14)))
+    cyl(0,.1,2.9,.07,1.85,DG,.02)
+    for a in(-1,1):
+        ball(a*.38,.1,4.72,.42,GR,(1,.45,.5));cur_o=bpy.context.object;cur_o.rotation_euler=(0,math.radians(-a*28),0)
+    box(-1.9,-2.35,.55,1.15,.08,.85,'#FFFFFF',.02,rot=(0,0,math.radians(18)));box(-1.9,-2.31,.5,1.27,.06,.95,WD,.02,rot=(0,0,math.radians(18)))
+    for a in(-.42,.42):cyl(-1.9+a,-2.28+.13*a,0,.035,.6,WD,.01)
+    orang(-1.05,-2.3,OR)
+    for px,py,pc in[(-.35,-2.95,BL),(.3,-2.75,PK),(.9,-2.95,DG)]:orang(px,py,pc)
+    pot(1.85,-1.75,1.15,CR);return 3.8
+# bisnis, kiri ke kanan. Skala membesarkan bangunan beserta isinya.
+def taruh(key,fnc,x,y,r,s,top):
+    fnc(x,y);cur[0].rotation_euler.z=math.radians(r);cur[0].scale=(s,s,s);P[key]=top;GRP[key]=cur[0];cur[0]=None
+taruh('olahraga',b_olahraga,-20.0,4.6,22,1.25,(-.9,-1.2,2.1))
+taruh('kafe',b_kafe,-9.8,2.1,11,1.3,(0,-1,3.0))
+taruh('selfdev',b_selfdev,1.0,.9,0,1.3,(0,.1,5.0))
+taruh('konsultan',b_konsultan,11.6,2.0,-14,1.12,(0,-1,4.9))
+taruh('keuangan',b_keuangan,22.6,5.3,-24,1.15,(0,-1,4.3))
 # jalan & isi
 cur[0]=None
 BG='#A9D5CB'
@@ -172,8 +143,8 @@ def pita(w,off,h,z):
 pita(2.5,0,'#7F9DA0',.02);pita(.5,1.45,CR,.05);pita(.5,-1.45,CR,.05)
 for i in range(-30,31):
     x=i*1.25;box(x,yb(x),.025,.6,.08,.015,CR,.0,rot=(0,0,math.atan(.022*x)))
-for x,y,s,c in[(-13.3,.2,1.1,GR),(-8.25,1.9,1.2,DG),(-3.95,1.6,1.25,GR),(.55,1.9,1.3,DG),(5.0,1.9,1.2,GR),(9.8,2.2,1.15,DG),(15.2,1.6,1.3,GR),(-12.6,-6.9,.95,DG),(-4.2,-7.5,.9,GR),(8.9,-6.7,1.0,GR),(14.2,-4.6,.9,DG),(-18.2,1.0,1.1,GR),(-24.5,6.5,1.2,DG),(-12.8,4.6,1.0,DG),(24.6,7.4,1.2,DG),(-19.5,-5.4,.95,GR),(19.8,-3.6,.95,DG),(-26,1.5,1.1,GR),(26.5,3.2,1.0,GR)]:pohon(x,y,s,c)
-for x in(-17.6,-8.4,.6,10.0,19.0):
+for x,y,s,c in[(-13.9,2.9,1.25,GR),(-14.8,5.4,1.1,DG),(-5.6,2.2,1.2,DG),(-4.3,.4,1.25,GR),(5.4,2.4,1.25,GR),(6.9,.6,1.15,DG),(16.6,4.6,1.3,GR),(17.8,2.7,1.1,DG),(-25.4,7.2,1.2,DG),(27.6,8.0,1.2,DG),(-26,1.5,1.1,GR),(30.5,5.4,1.0,GR),(-19.5,-5.4,.95,GR),(-12.6,-6.9,.95,DG),(-4.2,-7.5,.9,GR),(8.9,-6.7,1.0,GR),(14.2,-4.6,.9,DG),(20.4,-3.0,.95,DG)]:pohon(x,y,s,c)
+for x in(-14.6,-4.9,6.2,16.9):
     y=yb(x)+1.75;cyl(x,y,0,.055,2.3,INK);box(x,y-.25,2.28,.09,.6,.07,INK,.02);ball(x,y-.5,2.22,.12,GL,emit=10)
 def motor(x,y,c,r=0):
     e=group(x,y,r);box(0,0,.28,.9,.2,.22,c,.09);box(.34,0,.4,.1,.14,.42,c,.04);box(-.35,0,.5,.45,.4,.4,CR,.05)
@@ -181,7 +152,12 @@ def motor(x,y,c,r=0):
     cyl(-.02,0,.5,.15,.42,INK,r2=.1);ball(-.02,0,1.06,.16,c);cur[0]=None
 
 cur[0]=None
-for x,y,c in[(-2.6,-6.75,YE),(-2.15,-6.55,RD),(3.6,-6.5,GR),(11.4,-.9,CR),(-11.9,-2.3,OR)]:orang(x,y,c)
+def bangku(x,y,r):
+    group(x,y,r);box(0,0,.3,1.3,.42,.09,WD,.03);box(0,.2,.45,1.3,.08,.4,WD,.03)
+    for a in(-.5,.5):box(a,0,0,.1,.36,.3,INK,.02)
+    cur[0]=None
+bangku(-3.2,-1.7,3);bangku(7.6,-1.4,-8);motor(-13.2,-.6,BL,-14);motor(18.4,1.4,OR,22)
+for x,y,c in[(-2.6,-6.75,YE),(-2.15,-6.55,RD),(3.6,-6.5,GR),(5.2,-2.1,CR),(-6.0,-2.0,OR),(15.6,.2,PK)]:orang(x,y,c)
 # cahaya
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=lin('#D9ECF2');w.node_tree.nodes['Background'].inputs[1].default_value=.75
 l=bpy.data.lights.new('s','SUN');l.energy=3.4;l.angle=.12;l.color=(1,.87,.7);o=bpy.data.objects.new('s',l);o.rotation_euler=(math.radians(50),0,math.radians(48));S.collection.objects.link(o)
@@ -193,8 +169,7 @@ S.render.resolution_x=W;S.render.resolution_y=H;S.render.resolution_percentage=1
 S.view_settings.view_transform='Standard';S.view_settings.exposure=-.12
 S.render.image_settings.file_format='PNG';S.render.filepath=OUT
 bpy.context.view_layer.update()
-par=[x for x in bpy.data.objects if x.type=='EMPTY' and x not in GRP.values()]
-G=dict(zip(['toko','katering','klinik','bengkel','gudang','kantor'],par[:6]));G.update(GRP)
+G=dict(GRP)
 def pj(p):q=w2c(S,o,Vector(p));return [round(q.x,4),round(1-q.y,4)]
 E={k:pj(G[k].matrix_world@Vector(P[k])) for k in P}
 path=[]
@@ -212,12 +187,12 @@ if MODE=='senja':
     for k,m in M.items():
         if k[2]:
             n=m.node_tree.nodes['Principled BSDF'].inputs;n['Emission Color'].default_value=lin('#FFB84D');n['Base Color'].default_value=lin('#FFB84D');n['Emission Strength'].default_value=1.0 if k[2]<2 else k[2]*1.1
-    [setattr(b,'hide_render',True) for b in bpy.data.objects if b.type=='MESH' and (b.matrix_world.translation.z>4.05 and b.parent==G['katering'])]
-    tgt=Vector((1.2,0,4.3));o.location=Vector((-2,-38,13));o.rotation_euler=(tgt-o.location).to_track_quat('-Z','Y').to_euler()
+    # menunduk 20 derajat: bangunan di setengah bawah, atasnya kosong untuk judul, cakrawala tidak terlihat
+    tgt=Vector((1.6,0,8));o.location=Vector((-1.5,-38,21.8));o.rotation_euler=(tgt-o.location).to_track_quat('-Z','Y').to_euler()
 if MODE=='dekat':
     c.lens=70
     for k in G:
-        t=G[k].matrix_world@Vector((.25,-.7,1.5 if k!='kantor' else 2.5));d=15.5 if k!='kantor' else 21
+        t=G[k].matrix_world@Vector((.25,-.7,1.5 if k not in('konsultan','selfdev') else 2.3));d=21 if k not in('konsultan','selfdev') else 26
         o.location=t+Vector((-.28,-1,.42)).normalized()*d;o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler()
         S.render.filepath=OUT+k+'.png';bpy.ops.render.render(write_still=True)
     sys.exit()

@@ -18,8 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-scroll-behavior="smooth">
-      <body className="min-h-screen antialiased">
+    // Browser extensions add attributes to html and body, which React would report as an error.
+    <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="min-h-screen antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

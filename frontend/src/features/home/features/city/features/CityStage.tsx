@@ -3,30 +3,26 @@
 import { useState, type CSSProperties, type FocusEvent } from "react";
 import Image from "next/image";
 import cityImage from "@/assets/city/kota-siang.webp";
-import type { Business, cityCopy } from "../constants";
-import { ArrowButton } from "./ArrowButton";
+import type { Business } from "../constants";
 import { BusinessBubble } from "./BusinessBubble";
 import { Car } from "./Car";
 import styles from "./city.module.css";
-import { useDrive } from "./useDrive";
+import type { Drive } from "./useDrive";
 
 interface CityStageProps {
   businesses: Business[];
-  copy: (typeof cityCopy)["id"];
+  imageAlt: string;
   selected: number;
+  drive: Drive;
   onSelect: (index: number) => void;
 }
 
-export function CityStage({ businesses, copy, selected, onSelect }: CityStageProps) {
-  const { layerRef, carRef, initialPose, duration, driveTo } = useDrive(
-    businesses[selected].roadIndex,
-  );
+export function CityStage({ businesses, imageAlt, selected, drive, onSelect }: CityStageProps) {
+  const { layerRef, carRef, initialPose, duration } = drive;
   // Keyboard focus may land on a bubble outside the screen. The city then pans to it.
   const [focused, setFocused] = useState<number | null>(null);
 
   const select = (index: number) => {
-    if (index === selected || !businesses[index]) return;
-    driveTo(businesses[index].roadIndex);
     setFocused(null);
     onSelect(index);
   };
@@ -45,11 +41,11 @@ export function CityStage({ businesses, copy, selected, onSelect }: CityStagePro
       <div className={styles.track} style={trackStyle}>
         <Image
           src={cityImage}
-          alt={copy.imageAlt}
+          alt={imageAlt}
           unoptimized
           preload
           draggable={false}
-          className="block size-full max-w-none"
+          className={`${styles.image} block size-full max-w-none`}
         />
         <Car layerRef={layerRef} carRef={carRef} initialPose={initialPose} />
         {businesses.map((business, index) => (
@@ -63,18 +59,6 @@ export function CityStage({ businesses, copy, selected, onSelect }: CityStagePro
           />
         ))}
       </div>
-      <ArrowButton
-        side="left"
-        label={copy.previous}
-        disabled={selected === 0}
-        onClick={() => select(selected - 1)}
-      />
-      <ArrowButton
-        side="right"
-        label={copy.next}
-        disabled={selected === businesses.length - 1}
-        onClick={() => select(selected + 1)}
-      />
     </div>
   );
 }

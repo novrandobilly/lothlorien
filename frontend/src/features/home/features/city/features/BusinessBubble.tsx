@@ -28,9 +28,6 @@ export function BusinessBubble({
       style={{ "--x": pin[0], "--y": pin[1] } as CSSProperties}
     >
       {label}
-      <span aria-hidden="true" className={styles.bubbleArrow}>
-        ›
-      </span>
     </button>
   );
 }

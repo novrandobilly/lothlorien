@@ -19,14 +19,21 @@ export function HomePageFeature({ locale }: HomePageFeatureProps) {
       <div className="bg-mint">
         <SiteHeader locale={locale} />
       </div>
-      <main>
-        <div className="gutter bg-mint pt-[clamp(36px,5vw,64px)] pb-[clamp(8px,2vw,20px)]">
-          <h1 className="heading max-w-[11em] text-[clamp(46px,6vw,77px)] leading-[.98] text-balance">
-            {hero.title}
-          </h1>
-          <p className="mt-4 max-w-[27em] text-[22px] leading-[1.42]">{hero.text}</p>
+      <main className="bg-mint">
+        {/* With the 68px header, the text, city and card fill exactly one screen on a laptop. Spare
+            height goes above and below the text, which reaches into the empty sky of the city.
+            The 66vw keeps it from stretching on tall screens. */}
+        <div className="wide:flex wide:min-h-[calc(min(100svh,66vw)-68px)] wide:flex-col">
+          <div className="gutter pointer-events-none relative z-10 pt-5 pb-3 desk:pt-6 wide:-mb-[5.8vw] wide:flex wide:flex-1 wide:flex-col wide:justify-center wide:py-1.5">
+            <h1 className="heading pointer-events-auto w-fit max-w-[11em] text-[38px] leading-[1.02] text-balance desk:text-[clamp(38px,min(4.2vw,7vh),77px)]">
+              {hero.title}
+            </h1>
+            <p className="pointer-events-auto mt-3 w-fit max-w-[27em] text-lg leading-[1.4] desk:text-[clamp(18px,2.5vh,22px)]">
+              {hero.text}
+            </p>
+          </div>
+          <CitySection locale={locale} />
         </div>
-        <CitySection locale={locale} />
         <GuideListSection locale={locale} />
         <ServiceSection locale={locale} />
         <ClosingSection locale={locale} />

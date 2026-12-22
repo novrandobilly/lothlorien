@@ -32,7 +32,7 @@ interface CityCopy {
 export const cityCopy: Localized<CityCopy> = {
   id: {
     imageAlt:
-      "Kota kecil dengan sepuluh bisnis di sepanjang jalan: sports center, F&B, toko, katering, klinik, bengkel, e-commerce, administrasi, konsultan, dan keuangan",
+      "Kota kecil dengan lima bisnis di sepanjang jalan: sport center, F&B, self development, konsultan dan management, dan finance",
     previous: "Bisnis sebelumnya",
     next: "Bisnis berikutnya",
     read: "Baca guide ini",

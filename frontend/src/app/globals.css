@@ -16,6 +16,8 @@
 
   /* 901px: below this, every page is one column. */
   --breakpoint-desk: 56.3125rem;
+  /* From here the whole city fits the screen, and the hero text sits in its sky. */
+  --breakpoint-wide: 75rem;
 }
 
 /* The font variables are set on .site, so they must be resolved there. */
