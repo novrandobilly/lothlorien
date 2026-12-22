@@ -1,6 +1,6 @@
 import type { Localized } from "@/lib/locale";
 
-/** Labels every guide shares. What a guide says lives in content/guides. */
+/** Labels every guide shares. What a guide says lives in ../pages. */
 interface GuideCopy {
   requirements: string;
   contents: string;
@@ -18,5 +18,13 @@ export const guideCopy: Localized<GuideCopy> = {
     copied: "Tersalin",
     updates: "Riwayat update",
     related: "Mungkin kamu juga perlu",
+  },
+  en: {
+    requirements: "What you need",
+    contents: "In this guide",
+    copyPrompt: "Copy prompt",
+    copied: "Copied",
+    updates: "Update history",
+    related: "You might also need",
   },
 };

@@ -9,6 +9,7 @@ interface CitySectionProps {
 export function CitySection({ locale }: CitySectionProps) {
   return (
     <CityExplorer
+      locale={locale}
       tools={tools[locale]}
       copy={cityCopy[locale]}
       initialIndex={defaultToolIndex}

@@ -24,7 +24,10 @@ There is no test suite.
 | Route | Code |
 |---|---|
 | `/` | `features/home` |
-| `/guide/[slug]` | `features/guide`, content in `content/guides` |
+| `/guide` | `features/guide-list` |
+| `/guide/[slug]` | `features/guide`, one folder per guide in its `pages/` |
+| `/about` | `features/about`: Billy (Envien), the person behind the studio. Only facts he gave |
+| `/en` and everything under it | the same features with `locale="en"` |
 | `/academy/strategic-ai-collaboration` and `/thankyou` | `features/academy`, the webinar "Kerja Bareng AI, Siapa Takut?" |
 
 New pages go in `app/(site)/`, whose layout sets the fonts, colors and the `.site` class.
@@ -35,17 +38,20 @@ Don't change its look or its text. It predates the revamp, has its own fonts and
 
 ## Copy
 
-- Indonesian only for now. The reader is "kamu". Say "guide", not "artikel".
+- Indonesian at the root, English under `/en`. Every text needs both. The Indonesian reader is "kamu". Say "guide", not "artikel".
 - Text in `[square brackets]` is a placeholder that Envien fills in. Never invent guide content, testimonials, numbers or clients.
 - A guide name is always `Claude + Tool`, rendered by `components/site/GuideName`, which adds the icons.
-- Copy lives in `constants/`, typed `Localized<T>`. To add English, add `"en"` to `LOCALES` in `lib/locale.ts` and TypeScript lists what is missing. Build links with `localePath`.
+- Copy lives in `constants/`, typed `Localized<T>`, so TypeScript lists a missing language. Build links with `localePath` or `guidePath`.
 
-## Adding a guide
+## Guides
 
-1. Write `content/guides/<slug>.ts` in the shape of `claude-gmail.ts` (type `Guide`).
-2. Add it to `guides` in `content/guides/index.ts`. The route follows from it.
-3. Add its path to `constants/guides.ts`, so the homepage card shows "Baca guide ini".
-4. Update its status in `features/home/features/city/constants/kota.json` and `guide-list/constants`.
+`constants/guides.ts` has the name, summary and picture of every guide. The homepage, the list page, the footer and the related guides all read it. The text of a guide is in `features/guide/pages/<slug>/constants/id.ts` and `en.ts`: that is where Envien fills in the outline. Each guide is its own page component, so one can get extra parts without touching the others.
+
+To add one: add its slug and entry in `constants/guides.ts`, add its folder in `pages/`, and add it to `pages/index.ts`. For a building in the city, also add it to `kota.json` and `city.ts`.
+
+## The consultation form
+
+`features/home/features/closing`. There is no backend: submitting opens WhatsApp with the answers as a message, and the visitor sends it there.
 
 ## The city
 

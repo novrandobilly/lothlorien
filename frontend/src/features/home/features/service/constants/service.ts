@@ -23,4 +23,21 @@ export const serviceCopy: Localized<ServiceCopy> = {
       },
     ],
   },
+  en: {
+    title: "No time to set it up? We do it for you.",
+    steps: [
+      {
+        title: "We drop by first",
+        text: "We look at how your business runs today and which part eats the most time.",
+      },
+      {
+        title: "Set up what you need",
+        text: "The tools you already have come first. We only build something new if we must.",
+      },
+      {
+        title: "Your team takes over",
+        text: "We train them until it works, with clear limits on what may run on its own.",
+      },
+    ],
+  },
 };

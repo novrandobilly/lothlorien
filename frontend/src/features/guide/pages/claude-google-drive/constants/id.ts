@@ -1,20 +1,12 @@
-import administrasi from "@/assets/city/dekat-administrasi.webp";
-import ecommerce from "@/assets/city/dekat-ecommerce.webp";
-import katering from "@/assets/city/dekat-katering.webp";
-import klinik from "@/assets/city/dekat-klinik.webp";
-import type { Guide } from "./types";
+import type { GuideContent } from "../../../constants";
 
-// Text in [square brackets] is a placeholder that Envien fills in.
-export const claudeGmail: Guide = {
-  slug: "claude-gmail",
-  name: "Claude + Gmail",
-  subtitle: "Memilah dan membalas email dengan AI",
-  lead: "[Dua kalimat: kondisi inbox sebelumnya, dan apa yang berubah setelah dipasang.]",
+// Teks dalam [kurung siku] masih kosong dan diisi Envien.
+export const id: GuideContent = {
+  lead: "[Dua kalimat: kondisi file dan laporan sebelumnya, dan apa yang berubah setelah dipasang.]",
   meta: ["Ditulis Envien", "Diperbarui [tanggal]", "Dicoba dengan [versi dan paket]"],
-  image: { src: administrasi, alt: "Kantor kecil di kota" },
   requirements: [
-    { tool: "Claude", label: "Akun Claude Pro (berbayar)" },
-    { tool: "Gmail", label: "Akun Gmail" },
+    { tool: "Claude", label: "Akun Claude [paket yang dipakai]" },
+    { tool: "Google Drive", label: "Akun Google Drive" },
     { label: "Waktu pasang: [perkiraan]" },
   ],
   sections: [
@@ -34,8 +26,7 @@ export const claudeGmail: Guide = {
       blocks: [
         {
           type: "quick-start",
-          intro:
-            "Sudah biasa pakai Claude dan Gmail? Ini versi singkatnya. Detailnya ada di bawah.",
+          intro: "Sudah biasa pakai Claude dan Google Drive? Ini versi singkatnya. Detailnya ada di bawah.",
           steps: [
             "[Langkah singkat pertama]",
             "[Langkah singkat kedua]",
@@ -89,34 +80,23 @@ export const claudeGmail: Guide = {
       id: "peluang",
       title: "Peluang untuk bisnis kamu",
       blocks: [
-        { type: "text", text: "[Proses lain di bisnis yang bisa memakai cara yang sama.]" },
+        {
+          type: "text",
+          text: "[Proses lain di bisnis yang bisa memakai cara yang sama.]",
+        },
       ],
     },
     {
       id: "coba-hari-ini",
       title: "Coba hari ini",
-      blocks: [{ type: "text", text: "[Satu percobaan kecil untuk pembaca.]" }],
+      blocks: [
+        {
+          type: "text",
+          text: "[Satu percobaan kecil untuk pembaca.]",
+        },
+      ],
     },
   ],
   updates: ["[Tanggal. Apa yang berubah, dan bagian mana yang ditulis ulang.]"],
-  related: [
-    {
-      name: "Claude + Zoom",
-      text: "Catatan rapat yang tidak hilang setelah Zoom selesai.",
-      status: "Sedang dicoba",
-      image: klinik,
-    },
-    {
-      name: "Claude + Google Calendar",
-      text: "Jadwal antar pesanan tercatat di satu tempat.",
-      status: "Masuk antrean",
-      image: katering,
-    },
-    {
-      name: "Claude + Google Drive",
-      text: "Laporan penjualan yang tersusun sendiri.",
-      status: "Masuk antrean",
-      image: ecommerce,
-    },
-  ],
+  related: ["claude-google-calendar", "claude-notion", "claude-zoom"],
 };

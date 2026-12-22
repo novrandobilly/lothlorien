@@ -1,5 +1,4 @@
-import type { Guide } from "@/content/guides";
-import type { guideCopy } from "../../constants";
+import type { GuideContent, guideCopy } from "../../constants";
 import { ContentsNav } from "./features/ContentsNav";
 import { GuideBlockView } from "./features/GuideBlockView";
 import { GuideStep } from "./features/GuideStep";
@@ -7,11 +6,11 @@ import { Requirements } from "./features/Requirements";
 import { UpdateHistory } from "./features/UpdateHistory";
 
 interface GuideBodyProps {
-  guide: Pick<Guide, "requirements" | "sections" | "updates">;
+  content: Pick<GuideContent, "requirements" | "sections" | "updates">;
   copy: (typeof guideCopy)["id"];
 }
 
-export function GuideBody({ guide: { requirements, sections, updates }, copy }: GuideBodyProps) {
+export function GuideBody({ content: { requirements, sections, updates }, copy }: GuideBodyProps) {
   return (
     <div className="gutter grid justify-center gap-x-[72px] gap-y-10 bg-white pt-[72px] pb-24 desk:grid-cols-[260px_minmax(0,680px)]">
       <aside className="self-start desk:sticky desk:top-6">

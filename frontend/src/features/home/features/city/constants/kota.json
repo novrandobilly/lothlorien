@@ -17,54 +17,42 @@
   {
    "id": "gmail",
    "label": "Gmail",
-   "complaint": "Email klien penting tenggelam di antara promosi.",
-   "guide": "Claude + Gmail",
-   "status": "Guide pertama, bisa dibaca",
+   "guide": "claude-gmail",
    "pin": [0.0752, 0.3154],
    "roadIndex": 34
   },
   {
    "id": "canva",
    "label": "Canva",
-   "complaint": "Desain promo baru dikerjakan malam sebelum tayang.",
-   "guide": "Claude + Canva",
-   "status": "Masuk antrean",
+   "guide": "claude-canva",
    "pin": [0.2316, 0.3071],
    "roadIndex": 61
   },
   {
    "id": "drive",
    "label": "Google Drive",
-   "complaint": "Laporan penjualan masih disalin satu per satu.",
-   "guide": "Claude + Google Drive",
-   "status": "Masuk antrean",
+   "guide": "claude-google-drive",
    "pin": [0.41, 0.3038],
    "roadIndex": 88
   },
   {
    "id": "calendar",
    "label": "Google Calendar",
-   "complaint": "Jadwal bentrok karena dicatat di chat.",
-   "guide": "Claude + Google Calendar",
-   "status": "Masuk antrean",
+   "guide": "claude-google-calendar",
    "pin": [0.5942, 0.2576],
    "roadIndex": 117
   },
   {
    "id": "notion",
    "label": "Notion",
-   "complaint": "Cara kerja tim cuma ada di kepala satu orang.",
-   "guide": "Claude + Notion",
-   "status": "Masuk antrean",
+   "guide": "claude-notion",
    "pin": [0.7554, 0.2272],
    "roadIndex": 146
   },
   {
    "id": "zoom",
    "label": "Zoom",
-   "complaint": "Rapat dengan klien selesai, catatannya tercecer.",
-   "guide": "Claude + Zoom",
-   "status": "Sedang dicoba",
+   "guide": "claude-zoom",
    "pin": [0.895, 0.12],
    "roadIndex": 173
   }

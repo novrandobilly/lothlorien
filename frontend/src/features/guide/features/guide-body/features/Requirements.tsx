@@ -1,9 +1,9 @@
 import { ToolIcon } from "@/components/site/ToolIcon";
-import type { Guide } from "@/content/guides";
+import type { GuideContent } from "../../../constants";
 
 interface RequirementsProps {
   title: string;
-  items: Guide["requirements"];
+  items: GuideContent["requirements"];
 }
 
 export function Requirements({ title, items }: RequirementsProps) {

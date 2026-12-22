@@ -25,10 +25,14 @@ export function HomePageFeature({ locale }: HomePageFeatureProps) {
             The 66vw keeps it from stretching on tall screens. */}
         <div className="wide:flex wide:min-h-[calc(min(100svh,66vw)-68px)] wide:flex-col">
           <div className="gutter pointer-events-none relative z-10 pt-5 pb-3 desk:pt-6 wide:-mb-[5.4vw] wide:flex wide:flex-1 wide:flex-col wide:justify-center wide:py-1.5">
-            <h1 className="heading pointer-events-auto w-fit max-w-[11em] text-[38px] leading-[1.02] text-balance desk:text-[clamp(38px,min(4.2vw,7vh),77px)]">
-              {hero.title}
+            <h1 className="heading pointer-events-auto w-fit max-w-[14em] text-[38px] leading-[1.02] text-balance desk:text-[clamp(38px,min(4.2vw,7vh),77px)]">
+              {hero.title.map((line) => (
+                <span key={line} className="desk:block">
+                  {line}{" "}
+                </span>
+              ))}
             </h1>
-            <p className="pointer-events-auto mt-3 w-fit max-w-[27em] text-lg leading-[1.4] desk:text-[clamp(18px,2.5vh,22px)]">
+            <p className="pointer-events-auto mt-3 w-fit max-w-[27em] text-balance text-lg leading-[1.4] desk:text-[clamp(18px,2.5vh,22px)]">
               {hero.text}
             </p>
           </div>

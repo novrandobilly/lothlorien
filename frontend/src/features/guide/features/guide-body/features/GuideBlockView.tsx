@@ -1,6 +1,5 @@
 import Image from "next/image";
-import type { GuideBlock } from "@/content/guides";
-import type { guideCopy } from "../../../constants";
+import type { GuideBlock, guideCopy } from "../../../constants";
 import { CopyPromptButton } from "./CopyPromptButton";
 
 interface GuideBlockViewProps {

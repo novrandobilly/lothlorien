@@ -3,20 +3,18 @@ import type { Localized } from "@/lib/locale";
 interface GuideListCopy {
   title: string;
   text: string;
-  guides: { name: string; status: string }[];
+  all: string;
 }
 
 export const guideListCopy: Localized<GuideListCopy> = {
   id: {
-    title: "Semua guide",
-    text: "Kalau belum dipakai Envien sendiri, guide-nya tidak terbit. Bagian yang gagal ikut ditulis.",
-    guides: [
-      { name: "Claude + Gmail", status: "Guide pertama" },
-      { name: "Claude + Zoom", status: "Sedang dicoba" },
-      { name: "Claude + Canva", status: "Masuk antrean" },
-      { name: "Claude + Google Drive", status: "Masuk antrean" },
-      { name: "Claude + Google Calendar", status: "Masuk antrean" },
-      { name: "Claude + Notion", status: "Masuk antrean" },
-    ],
+    title: "Kerjaan apa yang paling sering kamu ulang tiap minggu?",
+    text: "Bisa jadi itu peluang AI pertama di bisnis kamu. Mulai dari tools yang paling dekat.",
+    all: "Lihat semua guide",
+  },
+  en: {
+    title: "What do you redo every single week?",
+    text: "That could be the first place for AI in your business. Start with the tool closest to it.",
+    all: "See all guides",
   },
 };

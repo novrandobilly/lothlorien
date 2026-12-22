@@ -238,6 +238,9 @@ if MODE=='senja':
 if MODE=='dekat':
     c.lens=70
     for k in G:
+        # gedung lain disembunyikan supaya tidak terpotong di tepi gambar
+        for j in G:
+            for q in G[j].children_recursive:q.hide_render=j!=k
         t=G[k].matrix_world@Vector((0,-.7,1.9));d=25
         o.location=t+Vector((-.28,-1,.42)).normalized()*d;o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler()
         S.render.filepath=OUT+k+'.png';bpy.ops.render.render(write_still=True)

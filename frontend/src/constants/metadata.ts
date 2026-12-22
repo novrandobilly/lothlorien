@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 export const SITE_URL = "https://envienstudio.com";
 export const SITE_NAME = "Envien Studio";
-export const SITE_TITLE = "Envien Studio: guide AI untuk pemilik bisnis";
+export const SITE_TITLE = "Envien Studio: Guide AI untuk business owner";
 export const SITE_DESCRIPTION =
   "Guide gratis untuk memasang AI di bisnis. Envien mencobanya dulu, baru menuliskannya.";
 // Share image of the webinar page only.

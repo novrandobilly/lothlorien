@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import type { GuideSlug } from "@/constants/guides";
 
 export type GuideBlock =
   | { type: "text"; text: string }
@@ -14,24 +15,13 @@ export interface GuideSection {
   blocks: GuideBlock[];
 }
 
-export interface RelatedGuide {
-  name: string;
-  text: string;
-  status: string;
-  image: StaticImageData;
-}
-
-export interface Guide {
-  slug: string;
-  /** "Claude + Gmail". Icons follow from the name. */
-  name: string;
-  subtitle: string;
+/** The text of one guide. Its name, summary and picture are in constants/guides.ts. */
+export interface GuideContent {
   lead: string;
   meta: string[];
-  image: { src: StaticImageData; alt: string };
   requirements: { tool?: string; label: string }[];
   sections: GuideSection[];
   updates: string[];
   /** Three at most. */
-  related: RelatedGuide[];
+  related: GuideSlug[];
 }

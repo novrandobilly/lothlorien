@@ -1,4 +1,4 @@
-import type { GuideSection } from "@/content/guides";
+import type { GuideSection } from "../../../constants";
 
 interface ContentsNavProps {
   title: string;
