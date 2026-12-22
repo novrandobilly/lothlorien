@@ -1,7 +1,7 @@
 import type { Localized } from "@/lib/locale";
 import kota from "./kota.json";
 
-export interface Business {
+export interface Tool {
   id: string;
   label: string;
   complaint: string;
@@ -15,10 +15,10 @@ export interface Business {
 }
 
 /** In street order, left to right. */
-export const businesses: Localized<Business[]> = { id: kota.businesses };
+export const tools: Localized<Tool[]> = { id: kota.tools };
 
-export const defaultBusinessIndex = kota.businesses.findIndex(
-  ({ id }) => id === kota.defaultBusiness,
+export const defaultToolIndex = kota.tools.findIndex(
+  ({ id }) => id === kota.defaultTool,
 );
 
 interface CityCopy {
@@ -32,9 +32,9 @@ interface CityCopy {
 export const cityCopy: Localized<CityCopy> = {
   id: {
     imageAlt:
-      "Kota kecil dengan lima bisnis di sepanjang jalan: sport center, F&B, self development, konsultan dan management, dan finance",
-    previous: "Bisnis sebelumnya",
-    next: "Bisnis berikutnya",
+      "Kota kecil dengan enam gedung di sepanjang jalan: kantor pos untuk Gmail, studio lukis untuk Canva, gudang untuk Google Drive, gedung kalender untuk Google Calendar, tumpukan buku raksasa untuk Notion, dan studio video untuk Zoom",
+    previous: "Tool sebelumnya",
+    next: "Tool berikutnya",
     read: "Baca guide ini",
     request: "Minta yang ini didahulukan",
   },

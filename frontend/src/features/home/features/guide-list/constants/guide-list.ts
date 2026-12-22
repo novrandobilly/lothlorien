@@ -13,8 +13,10 @@ export const guideListCopy: Localized<GuideListCopy> = {
     guides: [
       { name: "Claude + Gmail", status: "Guide pertama" },
       { name: "Claude + Zoom", status: "Sedang dicoba" },
-      { name: "Claude + Google Calendar", status: "Masuk antrean" },
+      { name: "Claude + Canva", status: "Masuk antrean" },
       { name: "Claude + Google Drive", status: "Masuk antrean" },
+      { name: "Claude + Google Calendar", status: "Masuk antrean" },
+      { name: "Claude + Notion", status: "Masuk antrean" },
     ],
   },
 };

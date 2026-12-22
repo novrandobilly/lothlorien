@@ -48,6 +48,6 @@ Hasilnya disalin ke `frontend/src/features/home/features/city/constants/kota.jso
 
 ## Di mana bangunan diatur
 
-- Tiap bangunan punya fungsi sendiri: `b_olahraga`, `b_kafe`, `b_selfdev`, `b_konsultan`, `b_keuangan`.
+- Tiap bangunan punya fungsi sendiri: `b_gmail`, `b_canva`, `b_drive`, `b_calendar`, `b_notion`, `b_zoom`.
 - Posisi, rotasi, dan skalanya diatur di baris `taruh(kunci, fungsi, x, y, rotasi, skala, titikBubble)`.
 - Pohon, lampu, bangku, dan orang ada di bagian `# jalan & isi`.

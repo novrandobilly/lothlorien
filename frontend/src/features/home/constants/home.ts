@@ -7,8 +7,8 @@ interface HomeCopy {
 export const homeCopy: Localized<HomeCopy> = {
   id: {
     hero: {
-      title: "Pilih bisnis kamu, temukan guide AI-nya.",
-      text: "Guide gratis untuk memasang AI di bisnis. Envien mencobanya dulu, baru menuliskannya.",
+      title: "Pilih tools kamu, temukan guide AI-nya.",
+      text: "Guide gratis untuk memasang Claude di tools kamu. Envien mencobanya dulu, baru menuliskannya.",
     },
   },
 };

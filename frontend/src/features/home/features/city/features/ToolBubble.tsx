@@ -1,22 +1,22 @@
 import type { CSSProperties, FocusEvent } from "react";
-import type { Business } from "../constants";
+import type { Tool } from "../constants";
 import styles from "./city.module.css";
 
-interface BusinessBubbleProps {
-  business: Business;
+interface ToolBubbleProps {
+  tool: Tool;
   selected: boolean;
   onSelect: () => void;
   onFocus: (event: FocusEvent) => void;
   onBlur: () => void;
 }
 
-export function BusinessBubble({
-  business: { label, pin },
+export function ToolBubble({
+  tool: { label, pin },
   selected,
   onSelect,
   onFocus,
   onBlur,
-}: BusinessBubbleProps) {
+}: ToolBubbleProps) {
   return (
     <button
       type="button"

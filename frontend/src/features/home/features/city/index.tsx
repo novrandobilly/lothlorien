@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/locale";
-import { businesses, cityCopy, defaultBusinessIndex } from "./constants";
+import { tools, cityCopy, defaultToolIndex } from "./constants";
 import { CityExplorer } from "./features/CityExplorer";
 
 interface CitySectionProps {
@@ -9,9 +9,9 @@ interface CitySectionProps {
 export function CitySection({ locale }: CitySectionProps) {
   return (
     <CityExplorer
-      businesses={businesses[locale]}
+      tools={tools[locale]}
       copy={cityCopy[locale]}
-      initialIndex={defaultBusinessIndex}
+      initialIndex={defaultToolIndex}
     />
   );
 }

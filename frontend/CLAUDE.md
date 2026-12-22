@@ -49,11 +49,11 @@ Don't change its look or its text. It predates the revamp, has its own fonts and
 
 ## The city
 
-`features/home/features/city` holds the panorama, the five bubbles, the car and the guide card. Positions in `kota.json` are fractions of the image. `--end` in `city.module.css` cuts off the empty street after the last building. `useDrive` moves the car by writing transforms straight to the DOM, and the city pans in CSS over the same duration. Animate only `transform` and `opacity`, and keep `prefers-reduced-motion` working.
+`features/home/features/city` holds the panorama, the six bubbles, the car and the guide card. Positions in `kota.json` are fractions of the image. `--end` in `city.module.css` cuts off the empty street after the last building. `useDrive` moves the car by writing transforms straight to the DOM, and the city pans in CSS over the same duration. Animate only `transform` and `opacity`, and keep `prefers-reduced-motion` working.
 
 The images are rendered from `../design-revamp/3d/kota.py`. To change a building, follow the README next to it. The day and night city must show the same buildings.
 
-Which guide a business shows is a content choice and has nothing to do with its building. No arrows at the sides of the city and no chevrons in the bubbles: the owner had them removed. The arrows to the next business are in the guide card, small and at the bottom right of the hero.
+Each building stands for one tool: a post office for Gmail, a paint studio for Canva, a storage shed for Google Drive, a calendar for Google Calendar, a stack of books for Notion, a video studio for Zoom. No arrows at the sides of the city and no chevrons in the bubbles: the owner had them removed. The arrows to the next tool are in the guide card, small and at the bottom right of the hero.
 
 The owner wants the whole hero, guide card included, visible without scrolling on a laptop. From `wide:` (1200px) the whole street fits the screen, so the city does not pan, and the hero text sits in its sky. Check 1440x813 and 1280x720 after any change here.
 
