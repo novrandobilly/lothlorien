@@ -1,28 +1,40 @@
-import Image from "next/image";
-import photo from "@/assets/academy/strategic-ai-collaboration/closing-letter.png";
+import { PillLink } from "@/components/site/PillLink";
+import { localePath, type Locale } from "@/lib/locale";
 import type { aboutCopy } from "../constants";
 
 interface StorySectionProps {
+  locale: Locale;
   copy: (typeof aboutCopy)["id"]["story"];
 }
 
-export function StorySection({ copy: { title, paragraphs, photoAlt } }: StorySectionProps) {
+export function StorySection({ locale, copy: { title, paragraphs, button } }: StorySectionProps) {
   return (
-    <section className="gutter grid items-center gap-x-[72px] gap-y-10 bg-white py-20 desk:grid-cols-2">
-      <Image
-        src={photo}
-        alt={photoAlt}
-        sizes="(min-width: 901px) 50vw, 100vw"
-        className="aspect-[3/2] w-full rounded-[28px] object-cover desk:order-last"
-      />
-      <div>
-        <h2 className="heading mb-5 text-[clamp(36px,4vw,54px)] leading-[1.02] text-balance">
-          {title}
-        </h2>
-        <div className="grid max-w-[34em] gap-4 text-[19px] leading-[1.6]">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+    <section className="gutter grid gap-x-16 gap-y-6 bg-white py-20 desk:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <h2 className="heading text-[clamp(36px,4vw,54px)] leading-[1.02]">{title}</h2>
+      <div className="max-w-[38em] text-[19px] leading-[1.65]">
+        {paragraphs.map((paragraph, index) => (
+          <p key={index} className="mb-5 text-pretty">
+            {paragraph.map((part) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a
+                  key={part.href}
+                  href={part.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold underline underline-offset-4 hover:text-[#A3431A]"
+                >
+                  {part.label}
+                </a>
+              ),
+            )}
+          </p>
+        ))}
+        <div className="mt-8">
+          <PillLink href={localePath(locale, "/#konsultasi")} size="small">
+            {button}
+          </PillLink>
         </div>
       </div>
     </section>

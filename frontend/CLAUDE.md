@@ -26,7 +26,7 @@ There is no test suite.
 | `/` | `features/home` |
 | `/guide` | `features/guide-list` |
 | `/guide/[slug]` | `features/guide`, one folder per guide in its `pages/` |
-| `/about` | `features/about`: Billy (Envien), the person behind the studio. Only facts he gave |
+| `/about` | `features/about`: Billy (Envien), the person behind the studio. Two sections, one real photo, only facts he gave |
 | `/en` and everything under it | the same features with `locale="en"` |
 | `/academy/strategic-ai-collaboration` and `/thankyou` | `features/academy`, the webinar "Kerja Bareng AI, Siapa Takut?" |
 

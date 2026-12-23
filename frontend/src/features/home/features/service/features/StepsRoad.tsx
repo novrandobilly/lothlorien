@@ -1,6 +1,6 @@
 import Image from "next/image";
 import carImage from "@/assets/city/mobil.webp";
-import { Road } from "@/components/site/Road";
+import { Road } from "./Road";
 
 interface StepsRoadProps {
   stops: number;

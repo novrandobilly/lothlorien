@@ -1,19 +1,17 @@
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import type { Locale } from "@/lib/locale";
-import { aboutCopy, journey } from "./constants";
-import { ClosingSection } from "./features/ClosingSection";
+import { aboutCopy } from "./constants";
 import { HelloSection } from "./features/HelloSection";
-import { JourneySection } from "./features/JourneySection";
 import { StorySection } from "./features/StorySection";
-import { WorksSection } from "./features/WorksSection";
 
 interface AboutPageFeatureProps {
   locale: Locale;
 }
 
+/** Two sections and one photo: the owner asked to keep this page simple. */
 export function AboutPageFeature({ locale }: AboutPageFeatureProps) {
-  const copy = aboutCopy[locale];
+  const { hello, story } = aboutCopy[locale];
 
   return (
     <>
@@ -21,11 +19,8 @@ export function AboutPageFeature({ locale }: AboutPageFeatureProps) {
         <SiteHeader locale={locale} />
       </div>
       <main>
-        <HelloSection copy={copy.hello} />
-        <StorySection copy={copy.story} />
-        <JourneySection title={copy.journeyTitle} stops={journey[locale]} />
-        <WorksSection locale={locale} copy={copy.works} />
-        <ClosingSection locale={locale} copy={copy.closing} />
+        <HelloSection copy={hello} />
+        <StorySection locale={locale} copy={story} />
       </main>
       <SiteFooter locale={locale} />
     </>

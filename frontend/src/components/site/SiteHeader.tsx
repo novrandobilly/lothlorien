@@ -13,20 +13,20 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
   const copy = navigationCopy[locale];
 
   return (
-    <header className="gutter flex flex-wrap items-center gap-x-8 gap-y-1 pt-5">
+    <header className="gutter flex flex-wrap items-center gap-x-6 gap-y-1 pt-[15px]">
       <Link href={localePath(locale, "/")} aria-label={copy.homeLabel} className="mr-auto">
-        <Image src={logo} alt="" preload className="h-12 w-auto" />
+        <Image src={logo} alt="" preload className="h-9 w-auto" />
       </Link>
       {/* Below desk: the links get a row of their own, below the logo and the flags. */}
       <nav
         aria-label={copy.navLabel}
-        className="order-last flex w-full flex-wrap justify-between gap-x-2.5 text-[17px] font-bold sm:justify-start sm:gap-x-7 sm:text-lg desk:order-none desk:w-auto"
+        className="order-last flex w-full flex-wrap gap-x-[22px] text-[15px] font-bold desk:text-sm desk:order-none desk:w-auto"
       >
         {copy.links.map(({ label, path }) => (
           <Link
             key={path}
             href={localePath(locale, path)}
-            className="py-[9px] hover:text-[#A3431A]"
+            className="py-2 hover:text-[#A3431A]"
           >
             {label}
           </Link>

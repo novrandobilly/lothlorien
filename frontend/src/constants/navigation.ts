@@ -1,15 +1,22 @@
 import type { Localized } from "@/lib/locale";
 
+interface NavigationLink {
+  label: string;
+  path: string;
+}
+
 interface NavigationCopy {
   homeLabel: string;
   navLabel: string;
   languageLabel: string;
-  links: { label: string; path: string }[];
+  links: NavigationLink[];
   footer: {
     tagline: string;
     guides: string;
     allGuides: string;
     explore: string;
+    services: NavigationLink;
+    consultation: NavigationLink;
     contact: string;
   };
 }
@@ -22,15 +29,15 @@ export const navigationCopy: Localized<NavigationCopy> = {
     links: [
       { label: "Home", path: "/" },
       { label: "Guide", path: "/guide" },
-      { label: "Jasa", path: "/#jasa" },
       { label: "Tentang", path: "/about" },
-      { label: "Konsultasi", path: "/#konsultasi" },
     ],
     footer: {
       tagline: "AI yang kerja, kamu yang closing.",
       guides: "Guide",
       allGuides: "Semua guide",
       explore: "Jelajahi",
+      services: { label: "Jasa", path: "/#jasa" },
+      consultation: { label: "Konsultasi", path: "/#konsultasi" },
       contact: "Kontak",
     },
   },
@@ -41,15 +48,15 @@ export const navigationCopy: Localized<NavigationCopy> = {
     links: [
       { label: "Home", path: "/" },
       { label: "Guides", path: "/guide" },
-      { label: "Services", path: "/#jasa" },
       { label: "About", path: "/about" },
-      { label: "Consult", path: "/#konsultasi" },
     ],
     footer: {
       tagline: "AI does the work, you close the deal.",
       guides: "Guides",
       allGuides: "All guides",
       explore: "Explore",
+      services: { label: "Services", path: "/#jasa" },
+      consultation: { label: "Consultation", path: "/#konsultasi" },
       contact: "Contact",
     },
   },

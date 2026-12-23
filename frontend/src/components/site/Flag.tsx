@@ -23,7 +23,7 @@ export function Flag({ locale }: { locale: Locale }) {
     <svg
       viewBox="0 0 60 40"
       aria-hidden
-      className="block h-5 w-[30px] rounded-[4px] shadow-[0_0_0_1px_rgb(31_66_73/.2)]"
+      className="block h-[15px] w-[22px] rounded-[3px] shadow-[0_0_0_1px_rgb(31_66_73/.2)]"
     >
       {SHAPES[locale]}
     </svg>

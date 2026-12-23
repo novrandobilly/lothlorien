@@ -45,7 +45,7 @@ export function SiteFooter({ locale, sunny = false }: SiteFooterProps) {
       </FooterColumn>
       <FooterColumn title={footer.explore}>
         <ul className="grid grid-cols-2 gap-x-10">
-          {links.map(({ label, path }) => (
+          {[...links, footer.services, footer.consultation].map(({ label, path }) => (
             <li key={path}>
               <Link href={localePath(locale, path)} className={LINK_CLASS}>
                 {path === "/guide" ? footer.allGuides : label}
