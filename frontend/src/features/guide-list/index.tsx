@@ -1,18 +1,17 @@
 import Image from "next/image";
 import cityImage from "@/assets/city/kota-siang.webp";
-import { GuideRow } from "@/components/site/GuideRow";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { GUIDE_SLUGS } from "@/constants/guides";
 import type { Locale } from "@/lib/locale";
 import { guideListPageCopy } from "./constants";
+import { GuideShortList } from "./features/GuideShortList";
 
 interface GuideListPageFeatureProps {
   locale: Locale;
 }
 
 export function GuideListPageFeature({ locale }: GuideListPageFeatureProps) {
-  const { title, text, imageAlt } = guideListPageCopy[locale];
+  const { title, text, imageAlt, listTitle } = guideListPageCopy[locale];
 
   return (
     <>
@@ -34,11 +33,7 @@ export function GuideListPageFeature({ locale }: GuideListPageFeatureProps) {
             className="block aspect-[2/1] w-full object-cover object-[0%_60%] sm:aspect-[4/1] desk:-mt-[2vw]"
           />
         </div>
-        <ul className="gutter grid gap-x-14 pt-12 pb-20 desk:grid-cols-2">
-          {GUIDE_SLUGS.map((slug) => (
-            <GuideRow key={slug} locale={locale} slug={slug} />
-          ))}
-        </ul>
+        <GuideShortList locale={locale} title={listTitle} />
       </main>
       <SiteFooter locale={locale} />
     </>
