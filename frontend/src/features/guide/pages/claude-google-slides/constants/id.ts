@@ -1,3 +1,13 @@
+import cariGoogleSlides from "@/assets/guides/claude-google-slides/1-cari-google-slides.webp";
+import klikAdd from "@/assets/guides/claude-google-slides/2-klik-add.webp";
+import klikConnectAll from "@/assets/guides/claude-google-slides/3-klik-connect-all.webp";
+import pilihAkunGoogle from "@/assets/guides/claude-google-slides/4-pilih-akun-google.webp";
+import aturIzin from "@/assets/guides/claude-google-slides/5-atur-izin.webp";
+import hasilSlide from "@/assets/guides/claude-google-slides/hasil-slide.webp";
+import limaPertanyaan from "@/assets/guides/claude-google-slides/lima-pertanyaan.webp";
+import premortem from "@/assets/guides/claude-google-slides/premortem.webp";
+import modeManual from "@/assets/guides/google-workspace/mode-manual.webp";
+import workspaceTerhubung from "@/assets/guides/google-workspace/workspace-terhubung.webp";
 import type { GuideContent } from "../../../constants";
 
 // [square brackets] in a prompt are for the reader to fill in.
@@ -33,8 +43,8 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "langsung-praktik",
-      title: "Langsung praktik",
+      id: "quick-start",
+      title: "Quick start",
       blocks: [
         {
           type: "quick-start",
@@ -51,40 +61,75 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "cara-memasangnya",
-      title: "Cara memasangnya",
+      id: "cara-pasang",
+      title: "Cara pasang",
       blocks: [
         {
           type: "steps",
           items: [
             {
               title: "Buka menu Plugins, cari Google Slides",
-              text: 'Pilih yang bertuliskan "By Google", lalu klik Add.',
+              text: 'Pilih yang bertuliskan "By Google".',
+              image: {
+                src: cariGoogleSlides,
+                alt: "Hasil pencarian Google Slides di menu Plugins",
+              },
+            },
+            {
+              title: "Klik Add",
+              text: "Tombolnya ada di kanan atas halaman Google Slides.",
+              image: {
+                src: klikAdd,
+                alt: "Halaman Google Slides di Plugins dengan tombol Add",
+              },
             },
             {
               title: "Klik Connect all",
               text: "Google Drive, Docs, Sheets, dan Slides akan terhubung sekaligus.",
+              image: {
+                src: klikConnectAll,
+                alt: "Jendela Connect Google Workspace dengan tombol Connect all",
+              },
+            },
+            {
+              title: "Pilih akun Google kamu",
+              text: "Pakai akun yang menyimpan file presentasi kamu, lalu ikuti langkahnya sampai selesai.",
+              image: {
+                src: pilihAkunGoogle,
+                alt: "Halaman pilih akun Google",
+              },
             },
             {
               title: "Biarkan Google Drive tetap terhubung",
               text: "Claude membutuhkannya untuk membuat file baru. Waktu saya coba tanpa Google Drive, Claude cuma bisa mengedit presentasi yang sudah ada.",
+              image: {
+                src: workspaceTerhubung,
+                alt: "Google Drive, Docs, Sheets, dan Slides sudah tercentang",
+              },
             },
             {
               title: "Atur izinnya",
-              text: "Di Permissions, pilih Needs approval untuk write or delete tools. Pakai mode Manual di kolom chat kalau kamu mau selalu ditanya sebelum ada file yang diubah.",
+              text: "Buka tab Permissions, lalu pilih Needs approval untuk Write/delete tools.",
+              image: {
+                src: aturIzin,
+                alt: "Tab Permissions dengan Write/delete tools diatur ke Needs approval",
+              },
+            },
+            {
+              title: "Pakai mode Manual",
+              text: "Pilihannya ada di kanan bawah kolom chat. Di mode Auto, Claude bisa langsung bekerja. Di mode Manual, Claude minta izin sebelum membuat atau mengubah file.",
+              image: {
+                src: modeManual,
+                alt: "Pilihan Permission mode di kolom chat, dengan mode Manual ditandai",
+              },
             },
           ],
-        },
-        {
-          type: "screenshot",
-          alt: "Screenshot jendela Connect Google Workspace",
-          caption: "Pastikan Google Drive dan Google Slides sudah tercentang.",
         },
       ],
     },
     {
-      id: "cara-memakainya",
-      title: "Cara memakainya",
+      id: "cara-pakai",
+      title: "Cara pakai",
       blocks: [
         { type: "heading", text: "1. Tentukan penonton dan tujuannya" },
         {
@@ -94,7 +139,7 @@ export const id: GuideContent = {
         { type: "heading", text: "2. Buat draft pertama" },
         {
           type: "text",
-          text: "Kalau bahannya data, lampirkan file aslinya dan pakai prompt di bagian Langsung praktik. Kalau baru berupa ide, minta outline dulu supaya arahnya bisa dikoreksi sebelum jadi slide.",
+          text: "Kalau bahannya data, lampirkan file aslinya, lalu minta Claude mengubahnya jadi slide. Ceritakan siapa penontonnya, apa tujuannya, dan berapa maksimal slide-nya. Minta juga supaya Claude hanya memakai angka yang ada di data. Kalau baru berupa ide, minta outline dulu supaya arahnya bisa dikoreksi sebelum jadi slide.",
         },
         {
           type: "prompt",
@@ -104,8 +149,10 @@ export const id: GuideContent = {
         },
         {
           type: "screenshot",
-          alt: "Screenshot hasil slide pertama",
-          caption: "Anggap ini draft. Perbaiki alurnya dulu, baru tampilannya.",
+          image: hasilSlide,
+          alt: "Slide berisi grafik omzet yang naik dan laba operasional yang turun",
+          caption:
+            "Contoh dari data buatan Toko Kopi Tujuh Pagi. Kesimpulannya langsung jadi judul slide.",
         },
         { type: "heading", text: "3. Cek isinya" },
         {
@@ -136,6 +183,13 @@ export const id: GuideContent = {
             "Saya akan menyampaikan slide ini ke [partner bisnis saya]. Jadilah penonton yang skeptis dan beri saya 5 pertanyaan tersulit. Ajukan satu per satu, tunggu jawaban saya, lalu beri tahu bagian mana yang masih lemah.",
         },
         {
+          type: "screenshot",
+          image: limaPertanyaan,
+          alt: "Lima pertanyaan sulit dari Claude tentang isi slide",
+          caption:
+            "Pertanyaannya mengacu ke slide tertentu, jadi kamu tahu bagian mana yang harus dipelajari.",
+        },
+        {
           type: "text",
           text: "Pertanyaan yang belum bisa kamu jawab adalah hal yang perlu dicari tahu dulu. Tujuannya memahami isinya, bukan menghafal jawaban.",
         },
@@ -151,6 +205,12 @@ export const id: GuideContent = {
             "Lakukan premortem analysis untuk presentasi ini. Bayangkan presentasinya sudah selesai dan gagal: [penonton bingung dan tidak mengambil keputusan]. Apa 5 penyebab yang paling mungkin, di slide mana masalahnya, dan apa yang perlu saya perbaiki?",
         },
         {
+          type: "screenshot",
+          image: premortem,
+          alt: "Daftar penyebab kegagalan dari Claude beserta cara mencegahnya",
+          caption: "Tiap penyebab disertai nomor slide dan cara mencegahnya.",
+        },
+        {
           type: "text",
           text: "Pilih satu atau dua penyebab yang paling mungkin, lalu perbaiki. Tidak semuanya harus dikerjakan.",
         },
@@ -160,7 +220,10 @@ export const id: GuideContent = {
       id: "peluang",
       title: "Peluang untuk bisnis kamu",
       blocks: [
-        { type: "text", text: "Cara yang sama bisa dipakai untuk presentasi lain di bisnis kamu:" },
+        {
+          type: "text",
+          text: "Cara yang sama bisa dipakai untuk presentasi lain di bisnis kamu:",
+        },
         {
           type: "list",
           items: [

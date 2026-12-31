@@ -6,6 +6,8 @@ interface GuideCopy {
   contents: string;
   copyPrompt: string;
   copied: string;
+  /** Small print under every prompt. */
+  promptNote: string;
   updates: string;
   related: string;
 }
@@ -16,6 +18,7 @@ export const guideCopy: Localized<GuideCopy> = {
     contents: "Isi guide",
     copyPrompt: "Salin prompt",
     copied: "Tersalin",
+    promptNote: "Ini hanya contoh. Silakan pakai kata-katamu sendiri.",
     updates: "Riwayat update",
     related: "Mungkin kamu juga perlu",
   },
@@ -24,6 +27,7 @@ export const guideCopy: Localized<GuideCopy> = {
     contents: "In this guide",
     copyPrompt: "Copy prompt",
     copied: "Copied",
+    promptNote: "This is only an example. Feel free to use your own words.",
     updates: "Update history",
     related: "You might also need",
   },

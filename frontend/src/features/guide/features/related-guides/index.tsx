@@ -10,8 +10,8 @@ interface RelatedGuidesProps {
 
 export function RelatedGuides({ title, slugs, locale }: RelatedGuidesProps) {
   return (
-    <section className="gutter bg-mint pt-[72px] pb-20">
-      <h2 className="heading mb-7 text-[clamp(36px,4.4vw,54px)] leading-none">{title}</h2>
+    <section className="gutter bg-mint pt-12 pb-14">
+      <h2 className="heading mb-5 text-[clamp(28px,3vw,38px)] leading-none">{title}</h2>
       <div className={`grid gap-6 ${slugs.length > 2 ? "desk:grid-cols-3" : "desk:grid-cols-2"}`}>
         {slugs.map((slug) => (
           <GuideTile key={slug} locale={locale} slug={slug} />

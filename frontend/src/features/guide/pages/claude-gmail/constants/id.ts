@@ -1,3 +1,10 @@
+import bukaPlugins from "@/assets/guides/claude-gmail/1-buka-plugins.webp";
+import cariGmail from "@/assets/guides/claude-gmail/2-cari-gmail.webp";
+import klikConnect from "@/assets/guides/claude-gmail/3-klik-connect.webp";
+import pilihAkun from "@/assets/guides/claude-gmail/4-pilih-akun-google.webp";
+import bukaPermissions from "@/assets/guides/claude-gmail/5-buka-permissions.webp";
+import aturIzin from "@/assets/guides/claude-gmail/6-atur-izin.webp";
+import jadwalMingguan from "@/assets/guides/claude-gmail/jadwal-mingguan.webp";
 import type { GuideContent } from "../../../constants";
 
 // [square brackets] in a prompt are for the reader to fill in.
@@ -9,9 +16,9 @@ export const id: GuideContent = {
     "Dicoba dengan Claude Pro di aplikasi desktop",
   ],
   requirements: [
-    { tool: "Claude", label: "Akun Claude, paket berbayar untuk laporan terjadwal" },
+    { tool: "Claude", label: "Akun Claude Pro" },
     { tool: "Gmail", label: "Akun Gmail" },
-    { label: "Waktu pasang: sekitar 3 menit" },
+    { label: "Waktu pasang: ~3 menit" },
   ],
   sections: [
     {
@@ -33,16 +40,16 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "langsung-praktik",
-      title: "Langsung praktik",
+      id: "quick-start",
+      title: "Quick start",
       blocks: [
         {
           type: "quick-start",
           intro:
             "Sudah biasa pakai Claude dan Gmail? Ini versi singkatnya. Detailnya ada di bawah.",
           steps: [
-            "Di Claude, buka Plugins, cari Gmail, lalu klik Add.",
-            "Di Permissions, izinkan read-only tools dan block write or delete tools.",
+            "Di Claude, buka Plugins, cari Gmail, lalu klik Connect.",
+            "Di Permissions, izinkan Read-only tools dan block Write/delete tools.",
             "Kirim prompt ini di chat baru.",
           ],
           prompt:
@@ -51,8 +58,8 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "cara-memasangnya",
-      title: "Cara memasangnya",
+      id: "cara-pasang",
+      title: "Cara pasang",
       blocks: [
         {
           type: "steps",
@@ -60,22 +67,43 @@ export const id: GuideContent = {
             {
               title: "Buka menu Plugins",
               text: "Letaknya di sidebar kiri aplikasi Claude. Di sinilah kamu menghubungkan Claude dengan aplikasi lain.",
-            },
-            { title: "Cari Gmail, lalu klik Add", text: 'Pilih yang bertuliskan "By Google".' },
-            {
-              title: "Login dan beri izin",
-              text: 'Google akan menampilkan akses yang diminta Claude. Baca dulu, lalu lanjutkan sampai muncul "Connected to Gmail".',
+              image: { src: bukaPlugins, alt: "Menu Plugins di sidebar kiri aplikasi Claude" },
             },
             {
-              title: "Atur batas aksesnya",
-              text: "Buka Permissions di halaman plugin Gmail. Izinkan read-only tools supaya Claude bisa mencari dan membaca email. Block write or delete tools supaya Claude tidak bisa mengirim atau menghapus apa pun.",
+              title: "Cari Gmail",
+              text: 'Ketik "gmail" di kolom pencarian, lalu pilih yang bertuliskan "By Google".',
+              image: {
+                src: cariGmail,
+                alt: "Hasil pencarian Gmail di halaman Plugins, Gmail dari Google ada di urutan pertama",
+              },
+            },
+            {
+              title: "Klik Connect",
+              text: "Tombolnya ada di kanan atas. Di beberapa akun, tulisannya Add.",
+              image: { src: klikConnect, alt: "Tombol Connect di kanan atas halaman plugin Gmail" },
+            },
+            {
+              title: "Pilih akun Google dan beri izin",
+              text: "Pilih akun Gmail yang mau dihubungkan. Google akan menampilkan akses yang diminta Claude. Baca dulu, baru lanjutkan.",
+              image: { src: pilihAkun, alt: "Halaman pilih akun Google untuk Claude for Gmail" },
+            },
+            {
+              title: "Buka tab Permissions",
+              text: 'Kalau sudah muncul "Connected to Gmail", Gmail kamu sudah terhubung. Sebelum dipakai, atur dulu batas aksesnya.',
+              image: {
+                src: bukaPermissions,
+                alt: "Gmail sudah terhubung, tab Permissions ada di sebelah Overview",
+              },
+            },
+            {
+              title: "Atur izin baca dan tulis",
+              text: "Pilih Always allow untuk Read-only tools, supaya Claude bisa mencari dan membaca email. Pilih Blocked untuk Write/delete tools, supaya Claude tidak bisa mengirim atau menghapus apa pun.",
+              image: {
+                src: aturIzin,
+                alt: "Tab Permissions Gmail: Read-only tools diatur ke Always allow, Write/delete tools ke Blocked, dengan menu pilihan izin terbuka",
+              },
             },
           ],
-        },
-        {
-          type: "screenshot",
-          alt: "Screenshot halaman Permissions Gmail",
-          caption: "Read-only tools diizinkan, write or delete tools di-block.",
         },
         {
           type: "text",
@@ -84,13 +112,13 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "cara-memakainya",
-      title: "Cara memakainya",
+      id: "cara-pakai",
+      title: "Cara pakai",
       blocks: [
         { type: "heading", text: "1. Tanya apa yang perlu perhatianmu" },
         {
           type: "text",
-          text: 'Pertanyaan yang jelas menghasilkan jawaban yang berguna. "Rangkum email saya" terlalu luas. Sebutkan rentang waktunya, apa yang dicari, dan apa yang boleh diabaikan, seperti prompt di bagian Langsung praktik.',
+          text: 'Pertanyaan yang jelas menghasilkan jawaban yang berguna. "Rangkum email saya" terlalu luas. Sebutkan rentang waktunya, apa yang dicari, dan apa yang boleh diabaikan. Misalnya, minta Claude mengecek email seminggu terakhir, mencari yang butuh tindakan atau punya deadline, dan mengabaikan promo.',
         },
         { type: "text", text: "Belum tahu mau mulai dari mana? Minta Claude memberi pilihan." },
         {
@@ -112,8 +140,10 @@ export const id: GuideContent = {
         },
         {
           type: "screenshot",
-          alt: "Screenshot jadwal laporan email di Claude",
-          caption: "Cek hari, jam, dan instruksinya sebelum disimpan.",
+          image: jadwalMingguan,
+          alt: "Jadwal Rangkuman email mingguan di Claude, berulang setiap Senin",
+          caption:
+            "Cek hari, jam, dan instruksinya. Di contoh ini jadwalnya mulai jam 8.37, supaya laporannya siap sekitar jam 9.",
         },
         { type: "heading", text: "3. Ajari kriteria kamu" },
         {
@@ -129,11 +159,11 @@ export const id: GuideContent = {
         { type: "heading", text: "4. Tambah akses pelan-pelan" },
         {
           type: "text",
-          text: "Kalau pilahannya sudah konsisten, ubah write or delete tools dari Blocked jadi Needs approval. Claude jadi bisa membantu membersihkan email, tapi selalu minta persetujuanmu dulu.",
+          text: "Kalau pilahannya sudah konsisten, buka Permissions lagi. Di Write/delete tools, pilih tool yang kamu butuhkan, lalu ganti dari Blocked jadi Always ask. Claude jadi bisa membantu membersihkan email, tapi selalu bertanya dulu. Pilihan Needs approval hanya berlaku di mode Manual. Di mode Auto, Claude tetap bisa jalan tanpa bertanya.",
         },
         {
           type: "text",
-          text: "Always allow sebaiknya ditunda. Satu email penting yang terhapus lebih mahal daripada beberapa klik persetujuan.",
+          text: "Always allow untuk Write/delete tools sebaiknya ditunda. Satu email penting yang terhapus lebih mahal daripada beberapa klik persetujuan.",
         },
       ],
     },
@@ -165,7 +195,7 @@ export const id: GuideContent = {
       blocks: [
         {
           type: "text",
-          text: "Hubungkan Gmail, block akses write or delete, lalu kirim satu prompt dari bagian Langsung praktik. Lihat apakah ada satu email yang ternyata kamu lewatkan minggu ini.",
+          text: "Hubungkan Gmail, block Write/delete tools, lalu tanya Claude email mana yang butuh tindakan minggu ini. Lihat apakah ada satu yang ternyata kamu lewatkan.",
         },
       ],
     },
