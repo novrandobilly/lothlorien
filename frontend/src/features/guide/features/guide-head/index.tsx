@@ -15,13 +15,13 @@ export function GuideHead({ locale, slug, content: { lead, meta } }: GuideHeadPr
 
   return (
     <div className="gutter grid items-end gap-x-6 bg-mint desk:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <div className="pt-12 pb-16">
-        <h1 className="heading text-[clamp(48px,6.2vw,84px)] leading-none">
-          <GuideName name={name} iconSize={58} className="gap-x-4 gap-y-1.5" />
+      <div className="pt-8 pb-9 desk:self-center">
+        <h1 className="heading text-[clamp(36px,4.2vw,58px)] leading-none">
+          <GuideName name={name} iconSize={42} className="gap-x-3 gap-y-1" />
         </h1>
-        <p className="heading mt-[18px] text-[clamp(26px,2.6vw,34px)] leading-[1.15]">{summary[locale]}</p>
-        <p className="mt-4 max-w-[28em] text-[21px] leading-normal">{lead}</p>
-        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[17px] leading-[1.6]">
+        <p className="heading mt-3 text-[clamp(21px,1.9vw,26px)] leading-[1.15]">{summary[locale]}</p>
+        <p className="mt-2.5 max-w-[36em] text-[17px] leading-normal">{lead}</p>
+        <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] leading-[1.6]">
           {meta.map((item) => (
             <span key={item}>{item}</span>
           ))}
@@ -34,7 +34,7 @@ export function GuideHead({ locale, slug, content: { lead, meta } }: GuideHeadPr
           alt={imageAlt[locale]}
           unoptimized
           preload
-          className="block aspect-[4/3] w-full object-cover object-bottom desk:aspect-square"
+          className="block aspect-[4/3] w-full object-cover object-bottom desk:aspect-[16/10] desk:object-[50%_55%]"
         />
       </div>
     </div>

@@ -21,8 +21,8 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "langsung-praktik",
-      title: "Langsung praktik",
+      id: "quick-start",
+      title: "Quick start",
       blocks: [
         {
           type: "quick-start",
@@ -37,8 +37,8 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "cara-memasangnya",
-      title: "Cara memasangnya",
+      id: "cara-pasang",
+      title: "Cara pasang",
       blocks: [
         {
           type: "text",

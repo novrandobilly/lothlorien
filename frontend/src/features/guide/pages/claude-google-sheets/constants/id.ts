@@ -1,3 +1,12 @@
+import cariGoogleSheets from "@/assets/guides/claude-google-sheets/1-cari-google-sheets.webp";
+import klikAdd from "@/assets/guides/claude-google-sheets/2-klik-add.webp";
+import klikConnectAll from "@/assets/guides/claude-google-sheets/3-klik-connect-all.webp";
+import draftPesan from "@/assets/guides/claude-google-sheets/draft-pesan.webp";
+import pelangganBerhentiBeli from "@/assets/guides/claude-google-sheets/pelanggan-berhenti-beli.webp";
+import sheetSebelum from "@/assets/guides/claude-google-sheets/sheet-sebelum.webp";
+import sheetSesudah from "@/assets/guides/claude-google-sheets/sheet-sesudah.webp";
+import modeManual from "@/assets/guides/google-workspace/mode-manual.webp";
+import workspaceTerhubung from "@/assets/guides/google-workspace/workspace-terhubung.webp";
 import type { GuideContent } from "../../../constants";
 
 // [square brackets] in a prompt are for the reader to fill in.
@@ -9,7 +18,7 @@ export const id: GuideContent = {
     "Dicoba dengan Claude Pro di aplikasi desktop",
   ],
   requirements: [
-    { tool: "Claude", label: "Akun Claude, paket berbayar untuk laporan terjadwal" },
+    { tool: "Claude", label: "Akun Claude Pro" },
     { tool: "Google Sheets", label: "Google Sheets dan Google Drive" },
     { label: "Satu file data penjualan" },
   ],
@@ -32,14 +41,15 @@ export const id: GuideContent = {
         },
         {
           type: "screenshot",
-          alt: "Screenshot sheet sebelum dirapikan",
+          image: sheetSebelum,
+          alt: "Data penjualan sebelum dirapikan",
           caption: "Format tanggal, nomor WhatsApp, dan total masih campur aduk.",
         },
       ],
     },
     {
-      id: "langsung-praktik",
-      title: "Langsung praktik",
+      id: "quick-start",
+      title: "Quick start",
       blocks: [
         {
           type: "quick-start",
@@ -56,41 +66,73 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "cara-memasangnya",
-      title: "Cara memasangnya",
+      id: "cara-pasang",
+      title: "Cara pasang",
       blocks: [
         {
           type: "steps",
           items: [
             {
               title: "Buka menu Plugins, cari Google Sheets",
-              text: 'Pilih yang bertuliskan "By Google", lalu klik Add.',
+              text: 'Pilih yang bertuliskan "By Google".',
+              image: {
+                src: cariGoogleSheets,
+                alt: "Hasil pencarian Google Sheets di menu Plugins",
+              },
+            },
+            {
+              title: "Klik Add",
+              text: "Tombolnya ada di kanan atas halaman Google Sheets.",
+              image: {
+                src: klikAdd,
+                alt: "Halaman Google Sheets di Plugins dengan tombol Add",
+              },
             },
             {
               title: "Klik Connect all",
-              text: "Google Drive, Docs, Sheets, dan Slides akan terhubung sekaligus. Google Drive tetap diperlukan, karena lewat sana Claude mencari file dan membuat file baru.",
+              text: "Google Drive, Docs, Sheets, dan Slides akan terhubung sekaligus. Setelah itu, pilih akun Google kamu.",
+              image: {
+                src: klikConnectAll,
+                alt: "Jendela Connect Google Workspace dengan tombol Connect all",
+              },
             },
             {
-              title: "Ganti mode ke Manual",
+              title: "Biarkan Google Drive tetap terhubung",
+              text: "Lewat Google Drive, Claude mencari file dan membuat file baru.",
+              image: {
+                src: workspaceTerhubung,
+                alt: "Google Drive, Docs, Sheets, dan Slides sudah tercentang",
+              },
+            },
+            {
+              title: "Pakai mode Manual",
               text: "Pilihannya ada di kanan bawah kolom chat. Di mode Auto, Claude bisa langsung bekerja. Di mode Manual, Claude minta izin sebelum membuat atau mengubah file.",
+              image: {
+                src: modeManual,
+                alt: "Pilihan Permission mode di kolom chat, dengan mode Manual ditandai",
+              },
             },
           ],
-        },
-        {
-          type: "screenshot",
-          alt: "Screenshot jendela Connect Google Workspace",
-          caption: "Pastikan Google Drive dan Google Sheets sudah tercentang.",
         },
       ],
     },
     {
-      id: "cara-memakainya",
-      title: "Cara memakainya",
+      id: "cara-pakai",
+      title: "Cara pakai",
       blocks: [
         { type: "heading", text: "1. Rapikan datanya" },
         {
           type: "text",
-          text: "Pakai prompt di bagian Langsung praktik. Dua hal yang penting di situ: hasilnya dibuat di file baru, dan Claude diminta menandai yang meragukan, bukan menebak diam-diam.",
+          text: "Minta Claude membuat versi rapi dari file penjualan kamu. Pakai kata-katamu sendiri, yang penting maksudnya tersampaikan:",
+        },
+        {
+          type: "list",
+          items: [
+            "Hasilnya dibuat di file baru, dan file aslinya tidak diubah.",
+            "Format tanggal, harga, dan nomor WhatsApp disamakan.",
+            "Pelanggan yang nomor WhatsApp-nya sama tapi namanya berbeda ditandai.",
+            "Data yang meragukan ditulis di daftar terpisah, bukan ditebak diam-diam.",
+          ],
         },
         {
           type: "text",
@@ -98,7 +140,8 @@ export const id: GuideContent = {
         },
         {
           type: "screenshot",
-          alt: "Screenshot sheet sesudah dirapikan",
+          image: sheetSesudah,
+          alt: "Data penjualan sesudah dirapikan",
           caption: "Semua kolom sudah satu format. Nama yang diberi warna perlu dicek lagi.",
         },
         {
@@ -106,7 +149,10 @@ export const id: GuideContent = {
           text: "Cek daftar yang meragukan sebelum lanjut. Claude bisa menemukan kejanggalan, tapi kamu yang tahu kejadian sebenarnya.",
         },
         { type: "heading", text: "2. Tanya siapa yang berhenti beli" },
-        { type: "text", text: "Setelah rapi, datanya bisa ditanya dengan bahasa sehari-hari." },
+        {
+          type: "text",
+          text: "Setelah rapi, datanya bisa ditanya dengan bahasa sehari-hari.",
+        },
         {
           type: "prompt",
           title: "Cari pelanggan yang berhenti beli",
@@ -119,7 +165,8 @@ export const id: GuideContent = {
         },
         {
           type: "screenshot",
-          alt: "Screenshot daftar pelanggan yang berhenti beli",
+          image: pelangganBerhentiBeli,
+          alt: "Tabel pelanggan yang berhenti beli, diurutkan dari total belanja terbesar",
           caption:
             "Mulai dari baris teratas: total belanja terbesar, dan sudah lama tidak kembali.",
         },
@@ -140,7 +187,8 @@ export const id: GuideContent = {
         },
         {
           type: "screenshot",
-          alt: "Screenshot laporan mingguan dan draft pesan",
+          image: draftPesan,
+          alt: "Draft pesan WhatsApp untuk tiap pelanggan",
           caption: "Bagian promo sengaja dikosongkan supaya kamu yang mengisi.",
         },
         {

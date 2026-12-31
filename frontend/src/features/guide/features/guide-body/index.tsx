@@ -12,14 +12,14 @@ interface GuideBodyProps {
 
 export function GuideBody({ content: { requirements, sections, updates }, copy }: GuideBodyProps) {
   return (
-    <div className="gutter grid justify-center gap-x-[72px] gap-y-10 bg-white pt-[72px] pb-24 desk:grid-cols-[260px_minmax(0,680px)]">
+    <div className="gutter grid justify-center gap-x-12 gap-y-8 bg-white pt-10 pb-16 desk:grid-cols-[240px_minmax(0,880px)]">
       <aside className="self-start desk:sticky desk:top-6">
         <Requirements title={copy.requirements} items={requirements} />
         <ContentsNav title={copy.contents} sections={sections} />
       </aside>
       <article className="min-w-0">
         {sections.map(({ id, title, blocks }) => (
-          <GuideStep key={id} id={id} title={title}>
+          <GuideStep key={id} id={id} title={title} optional={blocks[0]?.type === "quick-start"}>
             {blocks.map((block, index) => (
               <GuideBlockView key={index} block={block} copy={copy} />
             ))}
