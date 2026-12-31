@@ -22,24 +22,24 @@
    "roadIndex": 34
   },
   {
-   "id": "canva",
-   "label": "Canva",
-   "guide": "claude-canva",
-   "pin": [0.2316, 0.3071],
+   "id": "slides",
+   "label": "Google Slides",
+   "guide": "claude-google-slides",
+   "pin": [0.2393, 0.2967],
    "roadIndex": 61
   },
   {
-   "id": "drive",
-   "label": "Google Drive",
-   "guide": "claude-google-drive",
-   "pin": [0.41, 0.3038],
+   "id": "sheets",
+   "label": "Google Sheets",
+   "guide": "claude-google-sheets",
+   "pin": [0.4117, 0.2849],
    "roadIndex": 88
   },
   {
-   "id": "calendar",
-   "label": "Google Calendar",
-   "guide": "claude-google-calendar",
-   "pin": [0.5942, 0.2576],
+   "id": "canva",
+   "label": "Canva",
+   "guide": "claude-canva",
+   "pin": [0.5846, 0.2835],
    "roadIndex": 117
   },
   {

@@ -6,7 +6,7 @@ export const en: GuideContent = {
   meta: ["Written by Envien", "Updated [date]", "Tested with [version and plan]"],
   requirements: [
     { tool: "Claude", label: "Claude account [plan used]" },
-    { tool: "Google Drive", label: "Google Drive account" },
+    { tool: "Google Slides", label: "Google Slides account" },
     { label: "Setup time: [estimate]" },
   ],
   sections: [
@@ -26,7 +26,7 @@ export const en: GuideContent = {
       blocks: [
         {
           type: "quick-start",
-          intro: "Already comfortable with Claude and Google Drive? This is the short version. The details are below.",
+          intro: "Already comfortable with Claude and Google Slides? This is the short version. The details are below.",
           steps: [
             "[First short step]",
             "[Second short step]",
@@ -67,16 +67,6 @@ export const en: GuideContent = {
       ],
     },
     {
-      id: "what-did-not-work",
-      title: "What did not work",
-      blocks: [
-        {
-          type: "text",
-          text: "[What failed, what was wrong, and what is still done by hand.]",
-        },
-      ],
-    },
-    {
       id: "opportunities",
       title: "Opportunities for your business",
       blocks: [
@@ -98,5 +88,5 @@ export const en: GuideContent = {
     },
   ],
   updates: ["[Date. What changed, and which part was rewritten.]"],
-  related: ["claude-google-calendar", "claude-notion", "claude-zoom"],
+  related: ["claude-gmail", "claude-google-sheets"],
 };

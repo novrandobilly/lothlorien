@@ -12,11 +12,6 @@ interface NavigationCopy {
   links: NavigationLink[];
   footer: {
     tagline: string;
-    guides: string;
-    allGuides: string;
-    explore: string;
-    services: NavigationLink;
-    consultation: NavigationLink;
     contact: string;
   };
 }
@@ -33,11 +28,6 @@ export const navigationCopy: Localized<NavigationCopy> = {
     ],
     footer: {
       tagline: "AI yang kerja, kamu yang closing.",
-      guides: "Guide",
-      allGuides: "Semua guide",
-      explore: "Jelajahi",
-      services: { label: "Jasa", path: "/#jasa" },
-      consultation: { label: "Konsultasi", path: "/#konsultasi" },
       contact: "Kontak",
     },
   },
@@ -52,11 +42,6 @@ export const navigationCopy: Localized<NavigationCopy> = {
     ],
     footer: {
       tagline: "AI does the work, you close the deal.",
-      guides: "Guides",
-      allGuides: "All guides",
-      explore: "Explore",
-      services: { label: "Services", path: "/#jasa" },
-      consultation: { label: "Consultation", path: "/#konsultasi" },
       contact: "Contact",
     },
   },

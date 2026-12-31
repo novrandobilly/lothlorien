@@ -3,8 +3,8 @@ import type { GuideSlug } from "@/constants/guides";
 import type { Locale } from "@/lib/locale";
 import { ClaudeCanvaPage } from "./claude-canva";
 import { ClaudeGmailPage } from "./claude-gmail";
-import { ClaudeGoogleCalendarPage } from "./claude-google-calendar";
-import { ClaudeGoogleDrivePage } from "./claude-google-drive";
+import { ClaudeGoogleSheetsPage } from "./claude-google-sheets";
+import { ClaudeGoogleSlidesPage } from "./claude-google-slides";
 import { ClaudeNotionPage } from "./claude-notion";
 import { ClaudeZoomPage } from "./claude-zoom";
 
@@ -12,8 +12,8 @@ import { ClaudeZoomPage } from "./claude-zoom";
 export const guidePages: Record<GuideSlug, ComponentType<{ locale: Locale }>> = {
   "claude-gmail": ClaudeGmailPage,
   "claude-canva": ClaudeCanvaPage,
-  "claude-google-drive": ClaudeGoogleDrivePage,
-  "claude-google-calendar": ClaudeGoogleCalendarPage,
+  "claude-google-slides": ClaudeGoogleSlidesPage,
+  "claude-google-sheets": ClaudeGoogleSheetsPage,
   "claude-notion": ClaudeNotionPage,
   "claude-zoom": ClaudeZoomPage,
 };

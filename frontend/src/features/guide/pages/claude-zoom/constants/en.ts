@@ -67,16 +67,6 @@ export const en: GuideContent = {
       ],
     },
     {
-      id: "what-did-not-work",
-      title: "What did not work",
-      blocks: [
-        {
-          type: "text",
-          text: "[What failed, what was wrong, and what is still done by hand.]",
-        },
-      ],
-    },
-    {
       id: "opportunities",
       title: "Opportunities for your business",
       blocks: [
@@ -98,5 +88,5 @@ export const en: GuideContent = {
     },
   ],
   updates: ["[Date. What changed, and which part was rewritten.]"],
-  related: ["claude-gmail", "claude-canva", "claude-google-drive"],
+  related: ["claude-gmail", "claude-google-sheets", "claude-google-slides"],
 };

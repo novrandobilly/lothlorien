@@ -1,6 +1,6 @@
 import { GuideName } from "@/components/site/GuideName";
 import { PillLink } from "@/components/site/PillLink";
-import { guideCatalog, guidePath } from "@/constants/guides";
+import { comingSoonLabel, guideCatalog, guidePath, isLive } from "@/constants/guides";
 import type { Locale } from "@/lib/locale";
 import type { Tool, cityCopy } from "../constants";
 import { ArrowButton } from "./ArrowButton";
@@ -35,9 +35,19 @@ export function GuideCard({ locale, tool, copy, onPrevious, onNext }: GuideCardP
           </p>
           <p className="mt-0.5 text-base">{summary[locale]}</p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-1 gap-y-2">
-            <PillLink href={guidePath(locale, tool.guide)} size="small">
-              {copy.view}
-            </PillLink>
+            {isLive(tool.guide) ? (
+              <PillLink href={guidePath(locale, tool.guide)} size="small">
+                {copy.view}
+              </PillLink>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="cursor-not-allowed rounded-full bg-mist px-5 py-2.5 text-[17px] font-extrabold"
+              >
+                {comingSoonLabel[locale]}
+              </button>
+            )}
             <div className="ml-auto flex gap-2">
               <ArrowButton label={copy.previous} onClick={onPrevious}>
                 ‹

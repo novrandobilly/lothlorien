@@ -67,16 +67,6 @@ export const id: GuideContent = {
       ],
     },
     {
-      id: "yang-tidak-jalan",
-      title: "Yang tidak jalan",
-      blocks: [
-        {
-          type: "text",
-          text: "[Yang gagal, yang salah, dan yang tetap dikerjakan sendiri.]",
-        },
-      ],
-    },
-    {
       id: "peluang",
       title: "Peluang untuk bisnis kamu",
       blocks: [
@@ -98,5 +88,5 @@ export const id: GuideContent = {
     },
   ],
   updates: ["[Tanggal. Apa yang berubah, dan bagian mana yang ditulis ulang.]"],
-  related: ["claude-zoom", "claude-gmail", "claude-canva"],
+  related: ["claude-gmail", "claude-google-sheets", "claude-google-slides"],
 };

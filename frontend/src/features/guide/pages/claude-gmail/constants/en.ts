@@ -5,7 +5,7 @@ export const en: GuideContent = {
   lead: "[Two sentences: what the inbox looked like before, and what changed after setting this up.]",
   meta: ["Written by Envien", "Updated [date]", "Tested with [version and plan]"],
   requirements: [
-    { tool: "Claude", label: "Claude Pro account (paid)" },
+    { tool: "Claude", label: "Claude account" },
     { tool: "Gmail", label: "Gmail account" },
     { label: "Setup time: [estimate]" },
   ],
@@ -67,16 +67,6 @@ export const en: GuideContent = {
       ],
     },
     {
-      id: "what-did-not-work",
-      title: "What did not work",
-      blocks: [
-        {
-          type: "text",
-          text: "[What failed, what was wrong, and what is still done by hand.]",
-        },
-      ],
-    },
-    {
       id: "opportunities",
       title: "Opportunities for your business",
       blocks: [
@@ -98,5 +88,5 @@ export const en: GuideContent = {
     },
   ],
   updates: ["[Date. What changed, and which part was rewritten.]"],
-  related: ["claude-zoom", "claude-google-calendar", "claude-google-drive"],
+  related: ["claude-google-sheets", "claude-google-slides"],
 };

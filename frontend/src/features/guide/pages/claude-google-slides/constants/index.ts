@@ -3,4 +3,4 @@ import type { GuideContent } from "../../../constants";
 import { en } from "./en";
 import { id } from "./id";
 
-export const claudeGoogleDriveContent: Localized<GuideContent> = { id, en };
+export const claudeGoogleSlidesContent: Localized<GuideContent> = { id, en };

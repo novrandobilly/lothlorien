@@ -46,8 +46,10 @@ Hasilnya disalin ke `frontend/src/features/home/features/city/constants/kota.jso
 
 `data/kota.json` dan gambar di `assets/` adalah versi awal dengan sepuluh bisnis.
 
+Gambar saat link dibagikan (`public/og-kota.jpg`, 1200x630) diambil dari ujung kiri kota siang: crop 2080x1092, lalu dikecilkan.
+
 ## Di mana bangunan diatur
 
-- Tiap bangunan punya fungsi sendiri: `b_gmail`, `b_canva`, `b_drive`, `b_calendar`, `b_notion`, `b_zoom`.
+- Tiap bangunan punya fungsi sendiri: `b_gmail`, `b_slides`, `b_sheets`, `b_canva`, `b_notion`, `b_zoom`. Bangunan Slides dan Sheets masih meminjam gudang Google Drive dan gedung Google Calendar.
 - Posisi, rotasi, dan skalanya diatur di baris `taruh(kunci, fungsi, x, y, rotasi, skala, titikBubble)`.
 - Pohon, lampu, bangku, dan orang ada di bagian `# jalan & isi`.

@@ -7,16 +7,24 @@ import notion from "@/assets/city/dekat-notion.webp";
 import zoom from "@/assets/city/dekat-zoom.webp";
 import { localePath, type Locale, type Localized } from "@/lib/locale";
 
-/** In the order they are listed everywhere, which is also the street order of the city. */
-export const GUIDE_SLUGS = [
+/** Guides that are written. Only these have a page. */
+export const LIVE_GUIDE_SLUGS = [
   "claude-gmail",
-  "claude-canva",
-  "claude-google-drive",
-  "claude-google-calendar",
-  "claude-notion",
-  "claude-zoom",
+  "claude-google-slides",
+  "claude-google-sheets",
 ] as const;
+/** Shown everywhere as "coming soon", without a link. To publish one, move it to the list above. */
+const COMING_SOON_SLUGS = ["claude-canva", "claude-notion", "claude-zoom"] as const;
+
+/** In the order they are listed everywhere, which is also the street order of the city. */
+export const GUIDE_SLUGS = [...LIVE_GUIDE_SLUGS, ...COMING_SOON_SLUGS] as const;
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
+
+export function isLive(slug: GuideSlug): boolean {
+  return LIVE_GUIDE_SLUGS.some((live) => live === slug);
+}
+
+export const comingSoonLabel: Localized<string> = { id: "Segera hadir", en: "Coming soon" };
 
 interface GuideSummary {
   /** "Claude + Gmail". Icons follow from the name. */
@@ -31,13 +39,39 @@ export const guideCatalog: Record<GuideSlug, GuideSummary> = {
   "claude-gmail": {
     name: "Claude + Gmail",
     summary: {
-      id: "Memilah dan membalas email dengan AI",
-      en: "Sort and answer email with AI",
+      id: "Memilah email penting dengan AI",
+      en: "Find the emails that matter with AI",
     },
     image: gmail,
     imageAlt: {
       id: "Kantor pos dengan surat beterbangan",
       en: "A post office with letters flying around",
+    },
+  },
+  // Borrows the storage building until it has its own.
+  "claude-google-slides": {
+    name: "Claude + Google Slides",
+    summary: {
+      id: "Dari data jadi slide, sampai siap presentasi",
+      en: "From data to slides, and ready to present",
+    },
+    image: drive,
+    imageAlt: {
+      id: "Gedung dengan map raksasa berisi lembaran di atap",
+      en: "A building with a giant folder of sheets on its roof",
+    },
+  },
+  // Borrows the calendar building until it has its own.
+  "claude-google-sheets": {
+    name: "Claude + Google Sheets",
+    summary: {
+      id: "Merapikan data dan menemukan pelanggan yang berhenti beli",
+      en: "Clean up your data and find customers who stopped buying",
+    },
+    image: calendar,
+    imageAlt: {
+      id: "Gedung dengan jendela kotak-kotak seperti tabel",
+      en: "A building with a grid of windows, like a table",
     },
   },
   "claude-canva": {
@@ -50,30 +84,6 @@ export const guideCatalog: Record<GuideSlug, GuideSummary> = {
     imageAlt: {
       id: "Studio lukis dengan palet raksasa di atap",
       en: "A paint studio with a giant palette on its roof",
-    },
-  },
-  "claude-google-drive": {
-    name: "Claude + Google Drive",
-    summary: {
-      id: "Menyusun laporan dari file yang tersebar",
-      en: "Build reports from scattered files",
-    },
-    image: drive,
-    imageAlt: {
-      id: "Gudang dengan map raksasa di atap",
-      en: "A storage building with a giant folder on its roof",
-    },
-  },
-  "claude-google-calendar": {
-    name: "Claude + Google Calendar",
-    summary: {
-      id: "Mengatur jadwal tanpa bentrok",
-      en: "Plan a schedule without clashes",
-    },
-    image: calendar,
-    imageAlt: {
-      id: "Gedung berbentuk kalender",
-      en: "A building shaped like a calendar",
     },
   },
   "claude-notion": {

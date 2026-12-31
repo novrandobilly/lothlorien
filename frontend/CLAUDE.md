@@ -47,6 +47,8 @@ Don't change its look or its text. It predates the revamp, has its own fonts and
 
 `constants/guides.ts` has the name, summary and picture of every guide. The homepage, the list page, the footer and the related guides all read it. The text of a guide is in `features/guide/pages/<slug>/constants/id.ts` and `en.ts`: that is where Envien fills in the outline. Each guide is its own page component, so one can get extra parts without touching the others.
 
+Three guides are live (`LIVE_GUIDE_SLUGS`). The others show as "coming soon" on the homepage and the list, with no link and no page. To publish one, write its text and move its slug to `LIVE_GUIDE_SLUGS`.
+
 To add one: add its slug and entry in `constants/guides.ts`, add its folder in `pages/`, and add it to `pages/index.ts`. For a building in the city, also add it to `kota.json` and `city.ts`.
 
 ## The consultation form
@@ -59,7 +61,7 @@ To add one: add its slug and entry in `constants/guides.ts`, add its folder in `
 
 The images are rendered from `../design-revamp/3d/kota.py`. To change a building, follow the README next to it. The day and night city must show the same buildings.
 
-Each building stands for one tool: a post office for Gmail, a paint studio for Canva, a storage shed for Google Drive, a calendar for Google Calendar, a stack of books for Notion, a video studio for Zoom. No arrows at the sides of the city and no chevrons in the bubbles: the owner had them removed. The arrows to the next tool are in the guide card, small and at the bottom right of the hero.
+Each building stands for one tool, live guides first: a post office for Gmail, a storage shed for Google Slides, a calendar for Google Sheets, a paint studio for Canva, a stack of books for Notion, a video studio for Zoom. The shed and the calendar are borrowed from the former Google Drive and Google Calendar until Slides and Sheets get their own. No arrows at the sides of the city and no chevrons in the bubbles: the owner had them removed. The arrows to the next tool are in the guide card, small and at the bottom right of the hero.
 
 The owner wants the whole hero, guide card included, visible without scrolling on a laptop. From `wide:` (1200px) the whole street fits the screen, so the city does not pan, and the hero text sits in its sky. Check 1440x813 and 1280x720 after any change here.
 

@@ -1,10 +1,10 @@
 import Image, { type StaticImageData } from "next/image";
-import calendar from "@/assets/icons/calendar.svg";
 import canva from "@/assets/icons/canva.svg";
 import claude from "@/assets/icons/claude.svg";
-import drive from "@/assets/icons/drive.svg";
 import gmail from "@/assets/icons/gmail.svg";
 import notion from "@/assets/icons/notion.svg";
+import sheets from "@/assets/icons/sheets.svg";
+import slides from "@/assets/icons/slides.svg";
 import zoom from "@/assets/icons/zoom.svg";
 
 const ICONS: Record<string, StaticImageData> = {
@@ -13,8 +13,8 @@ const ICONS: Record<string, StaticImageData> = {
   Canva: canva,
   Notion: notion,
   Zoom: zoom,
-  "Google Calendar": calendar,
-  "Google Drive": drive,
+  "Google Sheets": sheets,
+  "Google Slides": slides,
 };
 
 interface ToolIconProps {

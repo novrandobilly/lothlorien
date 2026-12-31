@@ -17,17 +17,17 @@ export interface Tool {
 const complaints: Localized<Record<GuideSlug, string>> = {
   id: {
     "claude-gmail": "Email klien penting tenggelam di antara promosi.",
+    "claude-google-slides": "Presentasinya besok pagi, slide belum dibuat.",
+    "claude-google-sheets": "Ada pelanggan yang berhenti beli, dan tidak ada yang sadar.",
     "claude-canva": "Desain promo baru dikerjakan malam sebelum tayang.",
-    "claude-google-drive": "Laporan penjualan masih disalin satu per satu.",
-    "claude-google-calendar": "Jadwal bentrok karena dicatat di chat.",
     "claude-notion": "Cara kerja tim cuma ada di kepala satu orang.",
     "claude-zoom": "Rapat dengan klien selesai, catatannya tercecer.",
   },
   en: {
     "claude-gmail": "Important client emails get buried under promotions.",
+    "claude-google-slides": "The presentation is tomorrow and the slides are not started.",
+    "claude-google-sheets": "Some customers stopped buying, and nobody noticed.",
     "claude-canva": "Promo designs get made the night before they go live.",
-    "claude-google-drive": "Sales reports are still copied over one by one.",
-    "claude-google-calendar": "Bookings clash because they live in a chat.",
     "claude-notion": "How the team works lives in one person's head.",
     "claude-zoom": "The client call is over and the notes are all over the place.",
   },
@@ -57,14 +57,14 @@ interface CityCopy {
 export const cityCopy: Localized<CityCopy> = {
   id: {
     imageAlt:
-      "Kota kecil dengan enam gedung di sepanjang jalan: kantor pos untuk Gmail, studio lukis untuk Canva, gudang untuk Google Drive, gedung kalender untuk Google Calendar, tumpukan buku raksasa untuk Notion, dan studio video untuk Zoom",
+      "Kota kecil dengan enam gedung di sepanjang jalan: kantor pos untuk Gmail, gedung dengan map raksasa untuk Google Slides, gedung dengan jendela kotak-kotak untuk Google Sheets, studio lukis untuk Canva, tumpukan buku raksasa untuk Notion, dan studio video untuk Zoom",
     previous: "Tool sebelumnya",
     next: "Tool berikutnya",
     view: "Lihat guide",
   },
   en: {
     imageAlt:
-      "A small town with six buildings along a road: a post office for Gmail, a paint studio for Canva, a storage building for Google Drive, a calendar for Google Calendar, a stack of giant books for Notion, and a video studio for Zoom",
+      "A small town with six buildings along a road: a post office for Gmail, a building with a giant folder for Google Slides, a building with a grid of windows for Google Sheets, a paint studio for Canva, a stack of giant books for Notion, and a video studio for Zoom",
     previous: "Previous tool",
     next: "Next tool",
     view: "See the guide",

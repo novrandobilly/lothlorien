@@ -3,6 +3,11 @@ import type { GuideSlug } from "@/constants/guides";
 
 export type GuideBlock =
   | { type: "text"; text: string }
+  /** A smaller title inside a section. */
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] }
+  /** Numbered actions, each with a short explanation. */
+  | { type: "steps"; items: { title: string; text: string }[] }
   /** The peach box for readers who already know the tools. */
   | { type: "quick-start"; intro: string; steps: string[]; prompt: string }
   /** Without an image, the slot shows its placeholder label. */

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { GUIDE_SLUGS, type GuideSlug } from "@/constants/guides";
+import { LIVE_GUIDE_SLUGS, type GuideSlug } from "@/constants/guides";
 import { guideMetadata } from "@/features/guide/metadata";
 import { guidePages } from "@/features/guide/pages";
 
-// Only the slugs below exist, so every slug that gets here is a GuideSlug.
+// Only the live slugs below exist, so every slug that gets here is a GuideSlug.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GUIDE_SLUGS.map((slug) => ({ slug }));
+  return LIVE_GUIDE_SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/guide/[slug]">): Promise<Metadata> {

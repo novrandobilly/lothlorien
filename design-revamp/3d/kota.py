@@ -102,8 +102,8 @@ def b_canva(x,y):
     orang(-.75,-2.6,TQ);orang(1.5,-2.35,YE)
     for a,c in[(0,RD),(.32,TQ),(.62,YE)]:cyl(.2+a,-2.0,0,.13,.26,'#FFFFFF',.02);cyl(.2+a,-2.0,.25,.11,.03,c,.0)
     return 3.8
-def b_drive(x,y):
-    # gudang penyimpanan: tiga pintu gulung, map raksasa di atap
+def b_slides(x,y):
+    # dulu gudang Google Drive, dipinjam Google Slides: tiga pintu gulung, map raksasa di atap
     group(x,y,0);box(0,0,0,4.2,2.8,2.2,'#EDE7DB',.08);box(0,0,2.2,4.4,3.0,.24,INK,.05)
     for i,c in enumerate([GR,YE,BL]):
         xx=-1.32+1.32*i;box(xx,-1.41,0,1.14,.08,1.7,CR,.02);z0=0 if i!=1 else .95
@@ -117,8 +117,8 @@ def b_drive(x,y):
     box(1.1,-2.55,.1,.8,.5,.07,ST,.02);cyl(1.5,-2.55,.1,.03,.85,INK,.0);kardus(1.0,-2.55,.17,.42,0)
     for a in(-.25,.25):cyl(1.1+a,-2.8,.02,.08,.06,INK,.01,rot=(math.radians(90),0,0))
     orang(1.75,-2.6,GR);orang(-.35,-2.4,OR);return 4.2
-def b_calendar(x,y):
-    # gedung kalender: muka bangunan adalah satu lembar bulan
+def b_sheets(x,y):
+    # dulu gedung Google Calendar, dipinjam Google Sheets: jendela kotak-kotak seperti tabel
     group(x,y,0);box(0,0,0,3.4,2.4,4.1,'#FFFFFF',.12);box(0,-.02,3.15,3.5,2.5,.98,BL,.12)
     for a in(-1.0,0,1.0):
         cyl(a,-.75,3.75,.09,.75,INK,.03);ball(a,-.75,4.5,.13,INK)
@@ -169,9 +169,9 @@ def b_zoom(x,y):
 def taruh(key,fnc,x,y,r,s,top):
     fnc(x,y);cur[0].rotation_euler.z=math.radians(r);cur[0].scale=(s,s,s);P[key]=top;GRP[key]=cur[0];cur[0]=None
 taruh('gmail',b_gmail,-19.9,4.7,21,1.17,(0,-1.2,3.75))
-taruh('canva',b_canva,-11.6,2.3,13,1.08,(-.35,-.2,4.35))
-taruh('drive',b_drive,-3.6,1.1,5,1.15,(0,0,4.1))
-taruh('calendar',b_calendar,5.1,1.1,-6,1.1,(0,-.75,4.8))
+taruh('slides',b_slides,-11.6,2.3,13,1.15,(0,0,4.1))
+taruh('sheets',b_sheets,-3.6,1.1,5,1.1,(0,-.75,4.8))
+taruh('canva',b_canva,5.1,1.1,-6,1.08,(-.35,-.2,4.35))
 taruh('notion',b_notion,13.7,2.6,-15,1.12,(0,-.5,4.2))
 taruh('zoom',b_zoom,22.5,4.9,-24,1.1,(-.2,-.3,4.4))
 # jalan & isi
