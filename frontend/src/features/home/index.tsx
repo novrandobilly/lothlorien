@@ -1,38 +1,49 @@
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { HeroSection } from "./features/hero-section";
-import { SelectedWorksSection } from "./features/selected-works";
-// Preserved for future multi-product showcase:
-// import { DigitalStorefrontSection } from "./features/digital-storefront";
-import { ProductsSection } from "./features/products";
-import { HowEnvienStudioWorksSection } from "./features/how-envien-studio-works";
-import { ServicesSection } from "./features/services";
-import { FaqSection } from "./features/faq";
-import { TestimonialsSection } from "./features/testimonials";
-import { ContactSection } from "./features/contact";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import type { Locale } from "@/lib/locale";
+import { homeCopy } from "./constants";
+import { CitySection } from "./features/city";
+import { ClosingSection } from "./features/closing";
+import { GuideListSection } from "./features/guide-list";
+import { ServiceSection } from "./features/service";
 
-export function HomePageFeature() {
+interface HomePageFeatureProps {
+  locale: Locale;
+}
+
+export function HomePageFeature({ locale }: HomePageFeatureProps) {
+  const { hero } = homeCopy[locale];
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafaf9] text-stone-900 selection:bg-amber-500/20 selection:text-amber-900">
-      {/* Sticky Header / Navigation */}
-      <Header />
-
-      {/* Main Content: Hero -> Selected Works -> Products -> How Envien Studio Works -> Services -> FAQ -> Testimonials -> Contact */}
-      <main className="flex-1">
-        <HeroSection />
-        <SelectedWorksSection />
-        {/* <DigitalStorefrontSection /> */}
-        <ProductsSection />
-        <HowEnvienStudioWorksSection />
-        <ServicesSection />
-        <FaqSection />
-        <TestimonialsSection />
-        <ContactSection />
+    <>
+      <div className="bg-mint">
+        <SiteHeader locale={locale} />
+      </div>
+      <main className="bg-mint">
+        {/* With the 51px header, the text, city and card fill exactly one screen on a laptop. Spare
+            height goes above and below the text, which reaches into the empty sky of the city.
+            The 66vw keeps it from stretching on tall screens. */}
+        <div className="wide:flex wide:min-h-[calc(min(100svh,66vw)-51px)] wide:flex-col">
+          <div className="gutter pointer-events-none relative z-10 pt-5 pb-3 desk:pt-6 wide:-mb-[5.4vw] wide:flex wide:flex-1 wide:flex-col wide:justify-center wide:py-1.5">
+            <h1 className="heading pointer-events-auto w-fit max-w-[14em] text-[38px] leading-[1.02] text-balance desk:text-[clamp(38px,min(4.2vw,7vh),77px)]">
+              {hero.title.map((line) => (
+                <span key={line} className="desk:block">
+                  {line}{" "}
+                </span>
+              ))}
+            </h1>
+            <p className="pointer-events-auto mt-3 w-fit max-w-[27em] text-balance text-lg leading-[1.4] desk:text-[clamp(18px,2.5vh,22px)]">
+              {hero.text}
+            </p>
+          </div>
+          <CitySection locale={locale} />
+        </div>
+        <GuideListSection locale={locale} />
+        <ServiceSection locale={locale} />
+        <ClosingSection locale={locale} />
       </main>
-
-      {/* Footer */}
-      <Footer />
-    </div>
+      <SiteFooter locale={locale} sunny />
+    </>
   );
 }
 
